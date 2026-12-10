@@ -2658,8 +2658,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                     link.className = 'card-link';
                     link.title = 'View Source & Documentation on GitHub';
                     link.setAttribute('aria-label', 'View source and documentation on GitHub: ' + title);
-                    link.innerHTML = '<span class="card-arrow"><i class="fas fa-arrow-right"></i></span>' +
-                        '<i class="fab fa-github card-gh" aria-hidden="true"></i>';
+                    link.innerHTML = '<span class="card-arrow"><i class="fas fa-arrow-right"></i></span>';
                     footer.appendChild(link);
                 } else {
                     footer.appendChild(document.createElement('span'));
@@ -2680,14 +2679,17 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                     });
                     leftGroup.appendChild(playBtn);
                 }
-                const copyBtn = document.createElement('button');
-                copyBtn.type = 'button';
-                copyBtn.className = 'card-copy';
-                copyBtn.title = 'Copy link to this project';
-                copyBtn.setAttribute('aria-label', 'Copy link to ' + title);
-                copyBtn.innerHTML = '<i class="fas fa-link"></i>';
-                copyBtn.addEventListener('click', () => copyCardLink(card.id));
-                leftGroup.appendChild(copyBtn);
+                // Copy-link button: only on the Kiddy Lah! card
+                if (title.startsWith('Kiddy Lah!')) {
+                    const copyBtn = document.createElement('button');
+                    copyBtn.type = 'button';
+                    copyBtn.className = 'card-copy';
+                    copyBtn.title = 'Copy link to this project';
+                    copyBtn.setAttribute('aria-label', 'Copy link to ' + title);
+                    copyBtn.innerHTML = '<i class="fas fa-link"></i>';
+                    copyBtn.addEventListener('click', () => copyCardLink(card.id));
+                    leftGroup.appendChild(copyBtn);
+                }
                 footer.appendChild(leftGroup);
                 const moreBtn = document.createElement('button');
                 moreBtn.type = 'button';
