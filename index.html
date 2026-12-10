@@ -511,6 +511,16 @@ ul li::before {
             background: none; border: none; cursor: pointer; padding: 4px 0;
         }
         .card-more:hover { color: var(--accent); }
+        /* Deep links: leave room for the sticky nav + filter bar, and flash the target card */
+        .showcase-card { scroll-margin-top: 150px; }
+        .showcase-card.link-target { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(79, 107, 237, 0.25), 0 20px 40px -18px rgba(60, 80, 170, 0.45); }
+        .card-copy {
+            width: 34px; height: 34px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 50%; border: none; cursor: pointer; background: var(--accent-soft); color: var(--accent);
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .card-copy i { font-size: 0.8rem; color: inherit !important; }
+        .card-copy:hover, .card-copy:focus-visible { background: var(--accent); color: #ffffff; outline: none; }
 
         @media (max-width: 1023px) {
             .carousel-track { grid-auto-columns: calc((100% - 24px) / 2); gap: 24px; }
@@ -539,7 +549,7 @@ ul li::before {
                 <button onclick="scrollToSection('power-platform')" id="nav-power-platform" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Power Platform</button>
                 <button onclick="scrollToSection('copilot-studio')" id="nav-copilot-studio" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Copilot Studio</button>
                 <button onclick="scrollToSection('python')" id="nav-python" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Python</button>
-                <!-- <button onclick="scrollToSection('bpm')" id="nav-bpm" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">BPM</button> -->
+                <button onclick="scrollToSection('bpm')" id="nav-bpm" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">BPM</button>
                 <button onclick="scrollToSection('insights')" id="nav-insights" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Insights</button>
                 <!-- GitHub icon removed
                 <div class="flex items-center space-x-4 border-l border-zinc-800 pl-8">
@@ -643,7 +653,7 @@ analysis, process design, intelligent automation, data analytics, and GenAI     
                     class="w-full px-4 py-2.5 bg-zinc-900 border border-zinc-700 rounded-xl text-xs font-semibold tracking-wider text-white uppercase focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition appearance-none cursor-pointer pr-10 shadow-lg">
                     <option value="all" id="opt-all" class="bg-zinc-900 text-white">SHOW ALL</option>
                     <option value="api" id="opt-api" class="bg-zinc-900 text-white">API</option>
-                    <!-- <option value="bpm" id="opt-bpm" class="bg-zinc-900 text-white">BPM</option> -->
+                    <option value="bpm" id="opt-bpm" class="bg-zinc-900 text-white">BPM</option>
                     <option value="claude" id="opt-claude" class="bg-zinc-900 text-white">Claude</option>
                     <option value="copilot" id="opt-copilot" class="bg-zinc-900 text-white">Copilot Studio</option>
                     <option value="dataverse" id="opt-dataverse" class="bg-zinc-900 text-white">Dataverse</option>
@@ -829,7 +839,7 @@ A production-grade, end-to-end invoice processing automation built on UiPath's R
                         </div>
                         <h3 class="text-2xl font-bold mb-3 text-white">Automation Opportunities Assessment</h3>
 
-                        <!-- <h3 class="text-2xl font-bold mb-3 text-white">Automation Opportunities Assessment - Loan Application (PDD, SDD, BPMN)</h3> -->
+                        <h3 class="text-2xl font-bold mb-3 text-white">Automation Opportunities Assessment - Loan Application (PDD, SDD, BPMN)</h3>
                         <div class="flex flex-wrap mb-4">
                             <span class="tech-badge">UiPath Studio</span>
                             <span class="tech-badge">UiPath Orchestrator</span>
@@ -1769,7 +1779,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                             <span class="tech-badge">Python Fundamentals</span>
                             <span class="tech-badge">Python Automation</span>
                             <span class="tech-badge">Data</span>
-                            <!-- <span class="tech-badge">Machine Learning</span> -->
+                            <span class="tech-badge">Machine Learning</span>
                             <span class="tech-badge">Streamlit</span>
                             <span class="tech-badge">Projects</span>
                         </div>
@@ -1889,8 +1899,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
 
 
     <!-- Business Process Modelling Section -->
-    <!-- BPM section disabled
-    <section id="bpm" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900">
+       <section id="bpm" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900">
         <div class="max-w-6xl mx-auto">
             <div class="section-header py-4 mb-8">
                 <div class="flex items-center justify-between">
@@ -1903,7 +1912,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                 CARD 1 Vacation Leave Request with Process Documentation 
+                 <!-- CARD 1 Vacation Leave Request with Process Documentation  -->
                 <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="bpm">
                     <div>
                         <div class="video-wrapper mb-6">
@@ -1926,7 +1935,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
             </div>
         </div>
     </section>
-    -->
+
 
 
 
@@ -2608,6 +2617,14 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
             document.querySelectorAll('.showcase-card').forEach(card => {
                 const title = card.querySelector('h3')?.textContent.trim() || 'project';
 
+                // Stable, unique anchor id from the title (e.g. #kiddy-lah-toy-shop-inventory-management-system)
+                // A hand-written id on the card is kept as is.
+                if (!card.id) {
+                    let baseId = slugify(title), cardId = baseId, n = 2;
+                    while (document.getElementById(cardId)) cardId = baseId + '-' + n++;
+                    card.id = cardId;
+                }
+
                 // Pastel pills: show the first few, keep the rest behind "+N"
                 const tagsBox = card.querySelector('.flex.flex-wrap');
                 let hiddenTags = 0;
@@ -2663,6 +2680,14 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                     });
                     leftGroup.appendChild(playBtn);
                 }
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'card-copy';
+                copyBtn.title = 'Copy link to this project';
+                copyBtn.setAttribute('aria-label', 'Copy link to ' + title);
+                copyBtn.innerHTML = '<i class="fas fa-link"></i>';
+                copyBtn.addEventListener('click', () => copyCardLink(card.id));
+                leftGroup.appendChild(copyBtn);
                 footer.appendChild(leftGroup);
                 const moreBtn = document.createElement('button');
                 moreBtn.type = 'button';
@@ -2676,6 +2701,34 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                 card.appendChild(footer);
             });
         }
+
+        function copyCardLink(id) {
+            const url = location.origin + location.pathname + location.search + '#' + id;
+            const done = () => showToast('Link copied: ' + url);
+            const fallback = () => {
+                const t = document.createElement('textarea');
+                t.value = url; t.style.position = 'fixed'; t.style.opacity = '0';
+                document.body.appendChild(t); t.select();
+                try { document.execCommand('copy'); done(); } catch (e) { showToast(url); }
+                t.remove();
+            };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback);
+            else fallback();
+        }
+
+        // Open a project from the URL hash (#card-id): reveal, scroll to and highlight it
+        function openFromHash() {
+            const id = decodeURIComponent(location.hash.slice(1));
+            if (!id || id === 'toggle-tracking') return;
+            const card = document.getElementById(id);
+            if (!card || !card.classList.contains('showcase-card')) return;
+            if (card.style.display === 'none') resetAllFilters();
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            card.classList.add('link-target');
+            setTimeout(() => card.classList.remove('link-target'), 3500);
+        }
+        window.addEventListener('hashchange', openFromHash);
+        window.addEventListener('load', () => setTimeout(openFromHash, 400)); // after videos/images settle layout
 
         function visibleCards(track) {
             return Array.from(track.querySelectorAll('.showcase-card')).filter(c => c.style.display !== 'none');
