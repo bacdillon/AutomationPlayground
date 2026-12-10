@@ -2666,19 +2666,6 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                 const leftGroup = document.createElement('div');
                 leftGroup.className = 'card-actions';
                 leftGroup.appendChild(footer.firstChild);
-                const video = card.querySelector('.video-wrapper iframe');
-                if (video) {
-                    const playBtn = document.createElement('button');
-                    playBtn.type = 'button';
-                    playBtn.className = 'card-play';
-                    playBtn.setAttribute('aria-label', 'Play video: ' + title);
-                    playBtn.innerHTML = '<i class="fas fa-play"></i><span>Video</span>';
-                    playBtn.addEventListener('click', () => {
-                        trackEvent('video/' + slugify(title), 'Video played: ' + title);
-                        openVideoModal(video.getAttribute('src'), title);
-                    });
-                    leftGroup.appendChild(playBtn);
-                }
                 // Copy-link button: only on the Kiddy Lah! card
                 if (title.startsWith('Kiddy Lah!')) {
                     const copyBtn = document.createElement('button');
