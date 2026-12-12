@@ -1954,41 +1954,45 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
             </div>
 
 
-            <!-- <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"> -->
-                
-                <!-- CARD 1 Simple Linear Regression – Ice Cream Revenue Prediction -->
-                <!-- <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="machine-learning python">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                <!-- CARD 1 HeartRisk Insight -->
+                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="machine-learning python">
                     <div>
                         <div class="video-wrapper mb-6">
-                            <img src="https://raw.githubusercontent.com/bacdillon/Python/refs/heads/master/04_Machine_Learning/Simple%20Linear%20Regression/images/Simple_Linear_Regression_Process.png" alt="Simple Linear Regression Process" class="w-full h-auto">
+                            <!-- TODO: replace VIMEO_VIDEO_ID with the Vimeo ID of the HeartRisk Insight presenter video -->
+                            <iframe src="https://player.vimeo.com/video/1254722465?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen" title="HeartRisk Insight"></iframe>
                         </div>
-                        <h3 class="text-2xl font-bold mb-3 text-white">Simple Linear Regression – Ice Cream Revenue Prediction</h3>
+                        <h3 class="text-2xl font-bold mb-3 text-white">HeartRisk Insight - Predicting Heart Disease from Routine Clinical Measurements</h3>
                         <div class="flex flex-wrap mb-4">
                             <span class="tech-badge">Machine Learning</span>
                             <span class="tech-badge">Python</span>
+                            <span class="tech-badge">scikit-learn</span>
+                            <span class="tech-badge">pandas</span>
+                            <span class="tech-badge">Jupyter Notebook</span>
+                            <span class="tech-badge">Google Colab</span>
+                            <span class="tech-badge">AWS SageMaker</span>
+                            <span class="tech-badge">Amazon S3</span>
                         </div>
-                        
-                        <div class="text-white text-base leading-relaxed space-y-4">
-                            <p><b>Overview:</b> 
-                                This project builds a Simple Linear Regression model to predict the daily revenue of an ice cream stand using historical temperature data. The notebook demonstrates the complete machine learning workflow, including:
-                            </p>
-                        <ul class="list-disc pl-5 space-y-2 text-white ba-si-text">
-                            <li>Data loading</li>
-                            <li>Exploratory Data Analysis (EDA)</li>
-                            <li>Data visualization</li>
-                            <li>Data preprocessing</li>
-                            <li>Model training</li>
-                            <li>Model prediction</li>
-                            <li>Regression visualization</li>
-                            <li>Future revenue prediction</li>
-                                </ul>
-                        <a href="https://github.com/bacdillon/Python/blob/master/Machine%20Learning/Simple%20Linear%20Regression/Readme.md" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
-                            <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
-                        </a>
 
+                        <div class="text-white text-base leading-relaxed space-y-4">
+                            <p><b>Overview:</b>
+                                A machine learning project that predicts heart disease from 13 routine clinical measurements, so higher-risk patients can be flagged for further tests earlier. After removing 723 duplicate rows (1,025 rows down to 302 unique patients), nine scikit-learn models were compared with 5-fold cross-validation. A tuned Logistic Regression caught 45 of 49 sick test patients (92% recall) with 85% precision. The same notebook was run on a laptop, Google Colab and AWS SageMaker, where the cloud trained about twice as fast.
+                            </p>
+                            <ul class="list-disc pl-5 space-y-2 text-white ba-si-text">
+                                <li><b>Recall as the main metric:</b> a missed sick patient is the most dangerous error</li>
+                                <li><b>Leakage prevention:</b> duplicates removed before a stratified 70/30 split, with preprocessing inside a Pipeline</li>
+                                <li><b>Model chosen on evidence:</b> cross-validation, then RandomizedSearchCV scored by recall</li>
+                                <li><b>Fewer unnecessary referrals:</b> 42 with the baseline down to 8</li>
+                                <li><b>Cloud comparison:</b> 16.07 s on the laptop, 8.63 s on Colab and 7.37 s on AWS SageMaker</li>
+                            </ul>
+                            <!-- TODO: replace the href with the link to the HeartRisk Insight README on GitHub -->
+                            <a href="https://github.com/bacdillon/Python" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
+                                <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
+                            </a>
                         </div>
                     </div>
-                </div> -->
+                </div>
 
 
 
