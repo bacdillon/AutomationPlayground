@@ -14,8 +14,6 @@ This repository holds the work behind the portfolio: 34 automation, AI agent and
 | Production-style RPA | [Meet Alfred: Invoice Processing (REFramework)](UiPath/Meet%20Alfred%20Invoice%20Processing%20%28REFramework%29) |
 | End-to-end Power Platform | [Automated Ticket Management System](PowerPlatform/Automated%20Ticket%20Management%20System) and [Kiddy Lah! Inventory Management System](PowerPlatform/Kiddy%20Lah%21%20Inventory%20Management%20System) |
 
-## Projects
-
 ### UiPath (8)
 
 | Project | What it does |
