@@ -408,6 +408,8 @@ ul li::before {
         .showcase-card:hover .card-arrow, .showcase-card a.card-link:focus-visible .card-arrow { background: var(--accent); color: #ffffff !important; }
         .showcase-card a.card-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
         .card-actions { display: inline-flex; align-items: center; gap: 12px; }
+        .showcase-card .card-link-label { font-size: .8rem; font-weight: 600; color: var(--accent-text) !important; white-space: nowrap; }
+        .showcase-card a.card-link:hover .card-link-label { text-decoration: underline; }
         .card-play {
             display: inline-flex; align-items: center; gap: 7px;
             height: 34px; padding: 0 14px;
@@ -597,6 +599,9 @@ ul li::before {
 
         /* nav brand colour */
 nav .uppercase.cursor-pointer span{color:#a3afc4!important}
+a.doc-pill{text-decoration:none;cursor:pointer}
+a.doc-pill::after{content:"\2197";margin-left:6px;opacity:.8}
+a.doc-pill:hover{filter:brightness(1.2)}
 /* ===== NEW HERO ===== */
 #home.hero{position:relative;overflow:hidden;padding:72px 24px 72px;
   background:radial-gradient(900px 500px at 85% 20%,rgba(34,211,238,.10),transparent 60%),
@@ -941,11 +946,11 @@ A production-grade, end-to-end invoice processing automation built on UiPath's R
 
                         <h3 class="text-2xl font-bold mb-3 text-white">Loan Application Processing</h3>
                         <div class="flex flex-wrap mb-4">
+                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/UiPath/Loan%20Application%20Processing%20from%20Process%20Discovery%20to%20Automation/PDD_Loan%20Application%20Processing.pdf" target="_blank" rel="noopener noreferrer" title="Open the Process Definition Document (PDF)">PDD Document</a>
+                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/UiPath/Loan%20Application%20Processing%20from%20Process%20Discovery%20to%20Automation/SDD_LoanApplication.pdf" target="_blank" rel="noopener noreferrer" title="Open the Solution Design Document (PDF)">SDD Document</a>
                             <span class="tech-badge">UiPath Studio</span>
                             <span class="tech-badge">UiPath Orchestrator</span>
                             <!-- <span class="tech-badge">BPMN</span> -->
-                            <span class="tech-badge">PDD Document</span>
-                            <span class="tech-badge">SDD Document</span>
                         </div>
                         
                         <div class="text-white text-base leading-relaxed space-y-4">
@@ -2792,13 +2797,13 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                 // Footer: round arrow (GitHub link) + Read more toggle
                 const footer = document.createElement('div');
                 footer.className = 'card-footer';
-                const link = card.querySelector('a[href*="github.com"]');
+                const link = card.querySelector('a[href*="github.com"]:not([data-doc])');
                 if (link) {
                     link.addEventListener('click', () => trackEvent('github/' + slugify(title), 'GitHub opened: ' + title));
                     link.className = 'card-link';
                     link.title = 'View Source & Documentation on GitHub';
                     link.setAttribute('aria-label', 'View source and documentation on GitHub: ' + title);
-                    link.innerHTML = '<span class="card-arrow"><i class="fas fa-arrow-right"></i></span>';
+                    link.innerHTML = '<span class="card-arrow"><i class="fas fa-arrow-right"></i></span><span class="card-link-label">View project docs</span>';
                     footer.appendChild(link);
                 } else {
                     footer.appendChild(document.createElement('span'));
