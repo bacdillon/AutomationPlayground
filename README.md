@@ -78,4 +78,4 @@ This repository holds the work behind the portfolio: 34 automation, AI agent and
 
 ## About the demos
 
-The projects use sample or public data and demo applications, so no real company data is included. Some projects (for example the REST API exercises) are skills demonstrations rather than live business systems, and their READMEs say so.
+The projects use sample or public data and demo applications, so no real company data is included. Some projects (for example the REST API exercises) are skills demonstrations rather than live business systems.
