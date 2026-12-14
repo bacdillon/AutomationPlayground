@@ -38,13 +38,16 @@
     
     <style>
         :root {
-            --ink: #1c2033;
-            --ink-soft: #3b4157;
-            --muted: #636a80;
-            --accent: #4f6bed;
-            --accent-soft: #e3e9fd;
-            --line: rgba(79, 107, 237, 0.14);
-            --surface: #f4f6ff;
+            --bg: #070b14;
+            --ink: #eef1f8;          /* headings and key text: soft white, no glare */
+            --ink-soft: #c9d2e4;     /* secondary text */
+            --muted: #a9b4c9;        /* long body copy: light grey-blue, readable on dark */
+            --accent: #4f6bed;       /* fills (buttons, badges) */
+            --accent-text: #93a5ff;  /* accent used as text, icons, borders */
+            --accent-soft: rgba(111, 134, 255, 0.16);
+            --line: rgba(255, 255, 255, 0.10);
+            --surface: #0f1626;
+            --surface-2: #151d31;
         }
 
         body {
@@ -530,6 +533,109 @@ ul li::before {
             .carousel-btn { display: none; }
             .carousel-track { grid-auto-columns: 86%; gap: 16px; }
         }
+        /* ===== DARK THEME (whole page) ===== */
+        html { background: var(--bg); }
+        body { background: var(--bg) !important; background-color: var(--bg) !important; }
+        ::-webkit-scrollbar-track { background: #0a0f1c; }
+        ::-webkit-scrollbar-thumb { background: #34406a; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-text); }
+        ul li::before { color: var(--accent-text); }
+        .glass-card { border: 1.5px solid rgba(255,255,255,0.08); box-shadow: 0 14px 34px -18px rgba(0,0,0,0.7); }
+        .showcase-card.glass-card:hover { border-color: var(--accent-text); box-shadow: 0 22px 44px -20px rgba(0,0,0,0.8); }
+        .social-link:hover { color: var(--accent-text) !important; }
+        .hover\:text-white:hover, .hover\:text-zinc-300:hover { color: var(--accent-text) !important; }
+        .section-header .bg-white { background-color: var(--accent-text) !important; }
+        nav.sticky {
+            background: rgba(7, 11, 20, 0.88) !important;
+            box-shadow: 0 8px 28px -18px rgba(0, 0, 0, 0.9) !important;
+            border-bottom-color: var(--line) !important;
+        }
+        #mobile-menu, #mobile-menu-btn { background: var(--surface) !important; }
+        #no-results .bg-zinc-900 { background: var(--surface) !important; }
+
+        /* Tag pills: tinted glass with light text */
+        .tech-badge { color: var(--accent-text) !important; }
+        .tech-badge.pill-pink   { background-color: rgba(244,114,182,0.16); color: #f9a8d4 !important; }
+        .tech-badge.pill-blue   { background-color: rgba(129,140,248,0.18); color: #b4bfff !important; }
+        .tech-badge.pill-orange { background-color: rgba(251,146,60,0.16);  color: #fdba74 !important; }
+        .tech-badge.pill-more   { background-color: rgba(255,255,255,0.09); color: var(--ink-soft) !important; }
+
+        /* Cards */
+        .video-wrapper { background: #0a0f1c; }
+        .showcase-card h3 { color: var(--ink) !important; }
+        .showcase-card .card-arrow { border-color: var(--accent-text); color: var(--accent-text) !important; background: var(--surface-2); }
+        .showcase-card:hover .card-arrow, .showcase-card a.card-link:focus-visible .card-arrow { background: var(--accent); color: #ffffff !important; border-color: var(--accent); }
+        .showcase-card a.card-link:focus-visible { outline-color: var(--accent-text); }
+        .card-more:hover { color: var(--accent-text); }
+
+        /* Filter menu */
+        .fm-trigger { background: var(--surface-2); border-color: rgba(255,255,255,0.14); box-shadow: 0 10px 26px -16px rgba(0,0,0,0.8); }
+        .fm-trigger:hover { border-color: rgba(147,165,255,0.5); }
+        .fm-trigger:focus-visible, .fm.open .fm-trigger { border-color: var(--accent-text); box-shadow: 0 0 0 4px rgba(147,165,255,0.18), 0 10px 26px -16px rgba(0,0,0,0.8); }
+        .fm-trigger-icon { background: var(--accent-soft); color: var(--accent-text) !important; }
+        .fm-panel { background: var(--surface-2); border-color: rgba(255,255,255,0.12); box-shadow: 0 24px 48px -18px rgba(0,0,0,0.85); }
+        .fm-search input { background: #0a0f1c; border-color: rgba(255,255,255,0.12); color: var(--ink); }
+        .fm-search input::placeholder { color: #8591a8; }
+        .fm-search input:focus { border-color: var(--accent-text); background: #0a0f1c; }
+        .fm-option .fm-check { color: var(--accent-text) !important; }
+        .fm-option .fm-num { background: rgba(255,255,255,0.09); color: var(--ink-soft) !important; }
+        .fm-option.active-option { background: rgba(147,165,255,0.12); }
+        .fm-option:hover .fm-num, .fm-option.active-option .fm-num { background: rgba(255,255,255,0.16); }
+        .fm-option[aria-selected="true"] { color: var(--accent-text) !important; }
+        .fm-option[aria-selected="true"] .fm-num { background: var(--accent); color: #ffffff !important; }
+
+        /* Insights */
+        .ins-track { background: rgba(255,255,255,0.08); }
+        .ins-bar { background: #5568c8; }
+        .ins-row:hover .ins-bar { background: var(--accent-text); }
+        .ins-row:hover .ins-label { color: var(--accent-text) !important; }
+        .ins-table tbody tr:hover { background: rgba(255,255,255,0.05); }
+        .ins-lock-icon i { color: var(--accent-text); }
+        .ins-field input { background: #0a0f1c; border-color: rgba(255,255,255,0.18); color: var(--ink); }
+        .ins-field input:focus { border-color: var(--accent-text); box-shadow: 0 0 0 3px rgba(147,165,255,0.2); }
+        .ins-error { color: #f9a8d4 !important; }
+
+        /* nav brand colour */
+nav .uppercase.cursor-pointer span{color:#a3afc4!important}
+/* ===== NEW HERO ===== */
+#home.hero{position:relative;overflow:hidden;padding:72px 24px 72px;
+  background:radial-gradient(900px 500px at 85% 20%,rgba(34,211,238,.10),transparent 60%),
+             radial-gradient(700px 500px at 0% 100%,rgba(56,189,248,.08),transparent 60%),
+             linear-gradient(180deg,#0a0f1c 0%,#070b14 100%)}
+#home .hero-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+#home .hero-pill{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  font-size:.82rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#67d4f7!important}
+#home .hero-pill i{width:9px;height:9px;border-radius:50%;background:#22d3ee;box-shadow:0 0 10px #22d3ee}
+/* Text colours chosen for comfortable reading on dark: soft white (no glare), light grey-blue body, 1.7 line height, ~60 characters per line */
+#home h1.hero-title{margin:26px 0 22px;font-size:clamp(1.7rem,5.2vw,4.4rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#f5f7fb!important}
+#home h1.hero-title span{display:block;color:transparent!important;background:linear-gradient(90deg,#8bdcff 0%,#eadfc4 62%,#ffd6a0 100%);
+  -webkit-background-clip:text;background-clip:text}
+#home p.hero-sub{margin:0 0 30px;max-width:36em;font-size:1.12rem;line-height:1.7;color:#c3cde0!important}
+#home .hero-tech{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:0;font-size:.95rem;color:#a3afc4!important}
+#home .hero-tech span{display:inline-flex;align-items:center;gap:8px;color:#a3afc4!important}
+#home .hero-tech svg{width:18px;height:18px;flex:none}
+#home .hero-tech svg *{stroke:#a3afc4}
+#home .hero-tech .dot{width:4px;height:4px;border-radius:50%;background:#5b6880}
+#home .hero-art{justify-self:end;width:100%;max-width:520px;padding:14px;border-radius:26px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 60px rgba(34,211,238,.08)}
+#home .hero-art img{display:block;width:100%;height:auto;border-radius:16px}
+/* Image stays on the right at every screen size: the layout never stacks */
+@media(max-width:900px){#home.hero{padding:44px 20px 44px}#home .hero-grid{gap:24px}#home p.hero-sub{font-size:1rem}}
+@media(max-width:640px){
+  #home.hero{padding:30px 14px 30px}
+  #home .hero-grid{grid-template-columns:1.3fr .7fr;gap:12px;align-items:center}
+  #home .hero-pill{padding:6px 10px;font-size:.62rem;gap:6px}
+  #home .hero-pill i{width:6px;height:6px}
+  #home h1.hero-title{margin:14px 0 10px;font-size:1.45rem}
+  #home p.hero-sub{margin:0 0 14px;font-size:.78rem;line-height:1.6}
+  #home .hero-tech{font-size:.7rem;gap:6px 8px}
+  #home .hero-tech svg{width:12px;height:12px}
+  #home .hero-tech span{gap:4px}
+  #home .hero-tech .dot{display:none}
+  #home .hero-art{padding:5px;border-radius:12px}
+  #home .hero-art img{border-radius:8px}
+}
     </style>
 </head>
 <body class="bg-black text-white antialiased selection:bg-white selection:text-black">
@@ -539,7 +645,7 @@ ul li::before {
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
             <!-- Branding -->
             <div onclick="scrollToSection('home')" class="text-xl font-extrabold tracking-wider text-white uppercase cursor-pointer no-shadow-btn flex items-center gap-2 group">
-                <span>AUTOMATION PLAYGROUND</span>
+                <span style="color:#a3afc4">AUTOMATION PLAYGROUND</span>
             </div>
             
             <!-- Desktop Menu Options -->
@@ -584,19 +690,15 @@ ul li::before {
     </nav>
 
     <!-- Header / Hero Section -->
-    <header id="home" class="scroll-mt-24 relative pt-16 pb-12 px-6 overflow-hidden bg-black">
-        <div class="max-w-5xl mx-auto relative z-10 text-center">
-            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold mb-6 leading-tight text-white tracking-tight">
-                Scaling Business <br><span class="gradient-text">Through Digital Solutions</span>
-            </h1>
-            <p class="text-base md:text-lg text-zinc-300 mb-8 max-w-3xl mx-auto leading-relaxed font-normal">
-                <span class="text-white font-semibold">
-An automation playground bridging business needs and technology, spanning
-RPA, Power Platform, Copilot Studio AI agents, and Python, through business
-analysis, process design, intelligent automation, data analytics, and GenAI                </span>
-            </p>
-        </div>
-    </header>
+    <header id="home" class="hero scroll-mt-24">
+ <div class="hero-grid">
+  <div>
+   <h1 class="hero-title">Human-Centered Automation <span>&amp; AI Playground</span></h1>
+   <p class="hero-sub">Bridging business needs and intelligent automation, working shoulder to shoulder with bots and AI agents. From business analysis and process design to RPA, Power Platform, Copilot Studio, Python, data analytics and GenAI.</p>
+  </div>
+  <div class="hero-art"><img src="img/alfred-hero.png" alt="Alfred the robot working alongside a colleague"></div>
+ </div>
+</header>
 
     <!-- Sticky Navigation Filter Bar with Search & Live Category Counters -->
     <div class="sticky-filter-bar px-4 shadow-2xl">
