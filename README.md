@@ -6,8 +6,6 @@ Bridging business needs and intelligent automation, working shoulder to shoulder
 
 This repository holds the work behind the portfolio: automation, AI agent and reporting projects. Almost every project folder has its own README covering the business problem and objectives, the solution and workflow, architecture and technologies, controls and validation, business value and skills demonstrated.
 
-## Start here
-|---|---|
 | Process analysis and documentation | [Loan Application Processing](UiPath/Loan%20Application%20Processing%20from%20Process%20Discovery%20to%20Automation): a 23-page [Process Definition Document](UiPath/Loan%20Application%20Processing%20from%20Process%20Discovery%20to%20Automation/PDD_Loan%20Application%20Processing.pdf) and a 9-page [Solution Design Document](UiPath/Loan%20Application%20Processing%20from%20Process%20Discovery%20to%20Automation/SDD_LoanApplication.pdf) |
 | AI with a human in control | [Agentic Orchestration: Invoice Processing with Human-in-the-Loop](UiPath/Agentic%20Orchestration%20Invoice%20Processing%20with%20Human-in-the-Loop) |
 | A business problem solved with an AI agent | [Expense Report Reviewer Agent](Microsoft%20Copilot%20Studio/Expense%20Report%20Reviewer%20Agent) |
