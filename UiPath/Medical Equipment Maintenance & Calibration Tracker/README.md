@@ -11,7 +11,7 @@ The project has two parts that work together:
 
 **Use case:** keeping medical devices such as the Injector Pump, Infusion Pump, Ventilator and Portable X-Ray Unit on their maintenance and calibration schedules.
 
-**Main technologies shown:** Python and Streamlit, SQLite, UiPath Studio (Excel, Mail and System activities), Microsoft Outlook, Excel, HTML email template.
+**Main technologies shown:** UiPath Studio, CMMS equipment dashboard (web-based), UiPath Excel Activities, UiPath Mail Activities, Outlook, HTML email template, date and time comparison logic, Python (Streamlit), SQLite.
 
 ## Business Problem & Objectives
 
