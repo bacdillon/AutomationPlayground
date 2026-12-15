@@ -666,9 +666,9 @@ a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow
             </div>
             
             <!-- Desktop Menu Options -->
-            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+            <div class="hidden lg:flex items-center space-x-5 xl:space-x-8 text-sm font-medium whitespace-nowrap">
                 <button onclick="scrollToSection('home')" id="nav-home" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Home</button>
-                <button onclick="scrollToSection('recent-updates')" id="nav-recent-updates" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none" hidden>Recently Updated</button>
+                <button onclick="scrollToSection('recent-updates')" id="nav-recent-updates" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none" hidden>Updated</button>
                 <button onclick="scrollToSection('uipath')" id="nav-uipath" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">UiPath</button>
                 <button onclick="scrollToSection('power-platform')" id="nav-power-platform" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Power Platform</button>
                 <button onclick="scrollToSection('copilot-studio')" id="nav-copilot-studio" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Copilot Studio</button>
@@ -685,15 +685,15 @@ a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow
             </div>
 
             <!-- Mobile Hamburger Button -->
-            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none p-2 rounded-lg bg-zinc-900 border border-zinc-800" aria-label="Toggle Navigation Menu">
+            <button id="mobile-menu-btn" class="lg:hidden text-white focus:outline-none p-2 rounded-lg bg-zinc-900 border border-zinc-800" aria-label="Toggle Navigation Menu">
                 <i class="fas fa-bars text-lg"></i>
             </button>
         </div>
 
         <!-- Mobile Drawer Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-b border-zinc-900 px-6 py-4 space-y-3">
+        <div id="mobile-menu" class="hidden lg:hidden bg-zinc-950 border-b border-zinc-900 px-6 py-4 space-y-3">
             <button onclick="handleMobileNav('home')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Home</button>
-            <button onclick="handleMobileNav('recent-updates')" id="mobile-nav-recent-updates" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none" hidden>Recently Updated</button>
+            <button onclick="handleMobileNav('recent-updates')" id="mobile-nav-recent-updates" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none" hidden>Updated</button>
             <button onclick="handleMobileNav('uipath')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">UiPath</button>
             <button onclick="handleMobileNav('power-platform')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Power Platform</button>
             <button onclick="handleMobileNav('copilot-studio')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Copilot Studio</button>
@@ -982,27 +982,30 @@ A production-grade, end-to-end invoice processing automation built on UiPath's R
                     </div>
                 </div>
 
-                <!-- CARD 6: Medical Equipment Maintenance & Calibration -->
+                <!-- CARD 6: Medical Equipment Maintenance & Calibration Tracker -->
                 <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="uipath python microsoft-365">
                     <div>
                         <div class="video-wrapper mb-6">
-                            <iframe src="https://player.vimeo.com/video/1255420619?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Medical Equipment Tracking"></iframe>
+                            <iframe src="https://player.vimeo.com/video/1255420619?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Medical Equipment Maintenance & Calibration"></iframe>
                         </div>
-                        <h3 class="text-2xl font-bold mb-3 text-white">Medical Equipment Maintenance & Calibration</h3>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Medical Equipment Maintenance & Calibration Tracker</h3>
                         <div class="flex flex-wrap mb-4">
                             <span class="tech-badge">UiPath Studio</span>
+                            <span class="tech-badge">Excel Workbook</span>
+                            <span class="tech-badge">UiPath Mail Activities</span>
                             <span class="tech-badge">Microsoft Outlook</span>
-                            <span class="tech-badge">HTML email template</span>
+                            <span class="tech-badge">HTML template file</span>
                             <span class="tech-badge">Date and time comparison logic</span>
-                            <span class="tech-badge">Python (Streamlit)</span>
-                            <span class="tech-badge">SQLite</span>
+                            <span class="tech-badge">Streamlit app (Python)</span>
+                            <span class="tech-badge">SQLite database</span>
                         </div>
                         
                         <div class="text-white text-base leading-relaxed space-y-4">
                             <p><b>Overview:</b> 
-                    A small asset management solution that tracks maintenance and calibration dates for clinical equipment, shows what needs attention on a web dashboard, and uses a UiPath robot to email the team about overdue items.
+                            A small asset management solution that tracks maintenance and calibration dates for clinical equipment, shows what needs attention on a web dashboard, and uses a UiPath robot to email the team about overdue items.
 
-                        <a href="https://github.com/bacdillon/AutomationPlayground/blob/main/UiPath/Medical%20Equipment%20Maintenance%20%26%20Calibration/README.md" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
+
+                        <a href="https://github.com/bacdillon/AutomationPlayground/blob/main/UiPath/Medical%20Equipment%20Maintenance%20%26%20Calibration%20Tracker/README.md" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
                             <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
                         </a>
       
@@ -2212,9 +2215,9 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
     <div id="recent-updates" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900" hidden>
         <div class="max-w-6xl mx-auto">
             <div class="section-header py-4 mb-8">
-                <h2 class="text-3xl font-bold text-white">Recently Updated</h2>
+                <h2 class="text-3xl font-bold text-white">Updated</h2>
                 <div class="w-20 h-1 bg-white rounded mt-2"></div>
-                <p class="text-zinc-400 text-sm mt-4">The latest project changes, read live from GitHub. Select a project to jump to its card.</p>
+                <p class="text-zinc-400 text-sm mt-4">The latest project changes, jump to its card.</p>
             </div>
             <div class="ru-list" id="ru-list"></div>
         </div>
@@ -3271,6 +3274,8 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
     const ROOTS = { 'UiPath': 'UiPath', 'PowerPlatform': 'Power Platform', 'Microsoft Copilot Studio': 'Copilot Studio' };
     const API = 'https://api.github.com/repos/' + OWNER + '/' + REPO;
     const CACHE_KEY = 'ap_recent_updates_v1', TTL = 60 * 60 * 1000, MAX_ITEMS = 6;
+    const HIDE_FOLDERS = ['Medical Equipment Maintenance & Calibration'];   // folders never listed in Recently Updated
+    const RECENT_DAYS = 30;   // updates older than this are treated as outdated and not listed (change the number to widen or narrow the window)
 
     async function getJSON(url) {
         const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
@@ -3334,7 +3339,10 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
 
     function render(items) {
         const list = document.getElementById('ru-list'), box = document.getElementById('recent-updates');
-        if (!list || !box || !items.length) return;
+        if (!list || !box) return;
+        items = (items || []).filter(item => HIDE_FOLDERS.indexOf(item.folder) === -1 && (Date.now() - new Date(item.date).getTime()) <= RECENT_DAYS * 86400000);   // drop hidden folders and outdated updates
+        items = items.filter(item => cardFor(item));   // only list updates that belong to a card on this page
+        if (!items.length) return;
         list.innerHTML = items.map(item => {
             const card = cardFor(item);
             const h3 = card && card.querySelector('h3');
