@@ -602,6 +602,18 @@ nav .uppercase.cursor-pointer span{color:#a3afc4!important}
 a.doc-pill{text-decoration:none;cursor:pointer}
 a.doc-pill::after{content:"\2197";margin-left:6px;opacity:.8}
 a.doc-pill:hover{filter:brightness(1.2)}
+/* ===== RECENTLY UPDATED ===== */
+.ru-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.ru-head h2 i{color:var(--accent-text);font-size:.85em;margin-right:6px}
+.ru-sub{color:var(--muted);font-size:.85rem}
+.ru-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+a.ru-item{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;transition:transform .15s,border-color .15s,box-shadow .15s}
+a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 10px 24px -14px rgba(79,107,237,.55)}
+.ru-item .ru-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.ru-item .ru-tag{font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-text)!important;background:var(--accent-soft);padding:2px 9px;border-radius:999px}
+.ru-item .ru-when{font-size:.75rem;color:var(--muted)!important;white-space:nowrap}
+.ru-item .ru-title{font-size:.95rem;font-weight:600;line-height:1.35;color:var(--ink)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ru-item .ru-date{margin-top:6px;font-size:.78rem;color:var(--muted)!important}
 /* ===== NEW HERO ===== */
 #home.hero{position:relative;overflow:hidden;padding:72px 24px 72px;
   background:radial-gradient(900px 500px at 85% 20%,rgba(34,211,238,.10),transparent 60%),
@@ -662,6 +674,7 @@ a.doc-pill:hover{filter:brightness(1.2)}
                 <button onclick="scrollToSection('python')" id="nav-python" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Python</button>
                 <!-- <button onclick="scrollToSection('bpm')" id="nav-bpm" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">BPM</button> -->
                 <button onclick="scrollToSection('insights')" id="nav-insights" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Insights</button>
+                <button onclick="scrollToSection('recent-updates')" id="nav-recent-updates" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none" hidden>Updates</button>
                 <!-- GitHub icon removed
                 <div class="flex items-center space-x-4 border-l border-zinc-800 pl-8">
                     <a href="https://github.com/bacdillon" target="_blank" rel="noopener noreferrer" class="social-link text-lg text-white cursor-pointer" title="GitHub Profile">
@@ -686,6 +699,7 @@ a.doc-pill:hover{filter:brightness(1.2)}
             <button onclick="handleMobileNav('python')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Python</button>
             <!-- <button onclick="handleMobileNav('bpm')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">BPM</button> -->
             <button onclick="handleMobileNav('insights')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Insights</button>
+            <button onclick="handleMobileNav('recent-updates')" id="mobile-nav-recent-updates" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none" hidden>Updates</button>
             <div class="pt-4 border-t border-zinc-900 flex items-center justify-between">
                 <a href="https://github.com/bacdillon" target="_blank" rel="noopener noreferrer" class="social-link text-sm text-zinc-300 hover:text-white flex items-center gap-2" title="GitHub">
                     github.com/bacdillon
@@ -2150,7 +2164,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                 <div>
                     <h2 class="text-3xl font-bold text-white">Insights</h2>
                     <div class="w-20 h-1 bg-white rounded mt-2"></div>
-                    <p class="text-zinc-400 text-sm mt-4">Projects per technology and per portfolio section. Counts update automatically from the project cards. Select a bar or a row to filter the showcase.</p>
+                    <p class="text-zinc-400 text-sm mt-4">Projects per technology and per portfolio section. Counts update automatically from the project cards. Select a bar to filter the showcase.</p>
                 </div>
             </div>
 
@@ -2187,20 +2201,6 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                 </div>
             </div>
 
-            <div class="glass-card rounded-2xl p-6 overflow-x-auto">
-                <h3 class="text-lg font-bold text-white mb-4">Technology summary</h3>
-                <table class="ins-table w-full text-sm text-left">
-                    <thead>
-                        <tr class="text-zinc-400 text-xs uppercase tracking-wider border-b border-zinc-800">
-                            <th class="py-3 pr-4 font-semibold">Technology</th>
-                            <th class="py-3 pr-4 font-semibold text-right">Projects</th>
-                            <th class="py-3 pr-4 font-semibold text-right">Share</th>
-                            <th class="py-3 font-semibold">Projects</th>
-                        </tr>
-                    </thead>
-                    <tbody id="ins-table-body" class="text-zinc-200"></tbody>
-                </table>
-            </div>
             <div class="text-center mt-6">
                 <button type="button" id="insights-logout" class="card-more" hidden><i class="fas fa-lock mr-1"></i> Lock Insights</button>
             </div>
@@ -2209,6 +2209,18 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
     </section>
 
 
+
+    <!-- Recently updated projects: filled automatically from the GitHub commit history (hidden if GitHub cannot be reached) -->
+    <div id="recent-updates" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900" hidden>
+        <div class="max-w-6xl mx-auto">
+            <div class="section-header py-4 mb-8">
+                <h2 class="text-3xl font-bold text-white">Recently Updated</h2>
+                <div class="w-20 h-1 bg-white rounded mt-2"></div>
+                <p class="text-zinc-400 text-sm mt-4">The latest project changes, read live from GitHub. Select a project to jump to its card.</p>
+            </div>
+            <div class="ru-list" id="ru-list"></div>
+        </div>
+    </div>
 
     <!-- Lightbox Image Modal -->
     <div id="image-modal" class="modal-overlay fixed inset-0 z-[100000] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
@@ -2356,8 +2368,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
 
             const techChart = document.getElementById('ins-tech-chart');
             const sectionChart = document.getElementById('ins-section-chart');
-            const tableBody = document.getElementById('ins-table-body');
-            if (!techChart || !sectionChart || !tableBody) return;
+            if (!techChart || !sectionChart) return;
 
             document.getElementById('ins-total').textContent =
                 cards.length + ' projects in total. A project can use several technologies.';
@@ -2375,23 +2386,6 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
             sectionData.forEach(s => sectionChart.appendChild(
                 insightRow(s.label, s.count, sectionMax, () => scrollToSection(s.id))));
 
-            tableBody.innerHTML = '';
-            techData.forEach(t => {
-                const tr = document.createElement('tr');
-                tr.className = 'border-b border-zinc-900 align-top';
-                tr.title = 'Show ' + t.label + ' projects';
-                const share = cards.length ? Math.round((t.projects.length / cards.length) * 100) : 0;
-                tr.innerHTML = '<td class="py-3 pr-4 font-semibold text-white whitespace-nowrap"></td>' +
-                    '<td class="py-3 pr-4 text-right"></td>' +
-                    '<td class="py-3 pr-4 text-right text-zinc-400"></td>' +
-                    '<td class="py-3 text-xs text-zinc-400 leading-relaxed"></td>';
-                tr.children[0].textContent = t.label;
-                tr.children[1].textContent = t.projects.length;
-                tr.children[2].textContent = share + '%';
-                tr.children[3].textContent = t.projects.map(titleOf).join(' · ');
-                tr.addEventListener('click', () => showTechnology(t.key));
-                tableBody.appendChild(tr);
-            });
         }
 
         document.addEventListener('DOMContentLoaded', buildInsights);
@@ -2794,20 +2788,17 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                 const desc = card.querySelector('.text-base.leading-relaxed');
                 if (desc) desc.classList.add('card-desc');
 
-                // Footer: round arrow (GitHub link) + Read more toggle
+                // Footer: "Read more" toggle only. The GitHub link stays in the page but hidden
+                // (the Recently Updated section uses it to match a card to its project folder).
                 const footer = document.createElement('div');
                 footer.className = 'card-footer';
                 const link = card.querySelector('a[href*="github.com"]:not([data-doc])');
                 if (link) {
-                    link.addEventListener('click', () => trackEvent('github/' + slugify(title), 'GitHub opened: ' + title));
-                    link.className = 'card-link';
-                    link.title = 'View Source & Documentation on GitHub';
-                    link.setAttribute('aria-label', 'View source and documentation on GitHub: ' + title);
-                    link.innerHTML = '<span class="card-arrow"><i class="fas fa-arrow-right"></i></span><span class="card-link-label">View project docs</span>';
-                    footer.appendChild(link);
-                } else {
-                    footer.appendChild(document.createElement('span'));
+                    link.style.display = 'none';
+                    link.setAttribute('aria-hidden', 'true');
+                    link.tabIndex = -1;
                 }
+                footer.appendChild(document.createElement('span'));
                 const leftGroup = document.createElement('div');
                 leftGroup.className = 'card-actions';
                 leftGroup.appendChild(footer.firstChild);
@@ -3233,14 +3224,15 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                 });
             }
 
-            const sections = document.querySelectorAll('section, header');
+            const sections = document.querySelectorAll('section, header, #recent-updates');
             const navLinks = {
                 'home': document.getElementById('nav-home'),
                 'uipath': document.getElementById('nav-uipath'),
                 'power-platform': document.getElementById('nav-power-platform'),
                 'copilot-studio': document.getElementById('nav-copilot-studio'),
                 'python': document.getElementById('nav-python'),
-                'insights': document.getElementById('nav-insights')
+                'insights': document.getElementById('nav-insights'),
+                'recent-updates': document.getElementById('nav-recent-updates')
                 // 'bpm': document.getElementById('nav-bpm')
             };
 
@@ -3272,5 +3264,126 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
             sections.forEach(sec => observer.observe(sec));
         });
     </script>
+<script>
+/* Recently updated projects: reads the repo's recent commits from the public GitHub API,
+   works out which project folder each commit touched and lists the newest few.
+   Cached for 1 hour in this browser. If GitHub cannot be reached the block stays hidden. */
+(function () {
+    const OWNER = 'bacdillon', REPO = 'AutomationPlayground';
+    const ROOTS = { 'UiPath': 'UiPath', 'PowerPlatform': 'Power Platform', 'Microsoft Copilot Studio': 'Copilot Studio' };
+    const API = 'https://api.github.com/repos/' + OWNER + '/' + REPO;
+    const CACHE_KEY = 'ap_recent_updates_v1', TTL = 60 * 60 * 1000, MAX_ITEMS = 6;
+
+    async function getJSON(url) {
+        const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) throw new Error('GitHub ' + res.status);
+        return res.json();
+    }
+
+    async function loadItems() {
+        try {
+            const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+            if (c && Date.now() - c.t < TTL && Array.isArray(c.items)) return c.items;
+        } catch (e) { /* storage unavailable */ }
+
+        const commits = await getJSON(API + '/commits?per_page=30');
+        const found = new Map();                       // newest first, one entry per project folder
+        for (let i = 0; i < commits.length && found.size < MAX_ITEMS; i += 6) {
+            const batch = commits.slice(i, i + 6);
+            const details = await Promise.all(batch.map(c => getJSON(API + '/commits/' + c.sha).catch(() => null)));
+            details.forEach((d, k) => {
+                if (!d) return;
+                const date = batch[k].commit.committer.date;
+                (d.files || []).forEach(f => {
+                    const p = f.filename.split('/');
+                    if (p.length >= 3 && ROOTS[p[0]]) {
+                        const key = p[0] + '/' + p[1];
+                        if (!found.has(key)) found.set(key, { root: p[0], folder: p[1], date: date });
+                    }
+                });
+            });
+        }
+        const items = [...found.values()].slice(0, MAX_ITEMS);
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), items: items })); } catch (e) { /* ignore */ }
+        return items;
+    }
+
+    function cardFor(item) {
+        const needle = '/' + item.root + '/' + item.folder;
+        return [...document.querySelectorAll('.showcase-card')].find(card => {
+            const a = card.querySelector('a[href*="github.com"]:not([data-doc])');
+            if (!a) return false;
+            let href = a.getAttribute('href') || '';
+            try { href = decodeURIComponent(href); } catch (e) { /* keep raw */ }
+            href = href.replace(/\/+$/, '');
+            return href.endsWith(needle) || href.indexOf(needle + '/') !== -1;   // card links point at the folder or at a file inside it
+        });
+    }
+
+    function niceDate(iso) {
+        return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+    function ago(iso) {
+        const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+        if (days <= 0) return 'Today';
+        if (days === 1) return 'Yesterday';
+        if (days < 14) return days + ' days ago';
+        if (days < 60) return Math.round(days / 7) + ' weeks ago';
+        if (days < 700) return Math.round(days / 30) + ' months ago';
+        return Math.round(days / 365) + ' years ago';
+    }
+    function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+    function render(items) {
+        const list = document.getElementById('ru-list'), box = document.getElementById('recent-updates');
+        if (!list || !box || !items.length) return;
+        list.innerHTML = items.map(item => {
+            const card = cardFor(item);
+            const h3 = card && card.querySelector('h3');
+            const title = h3 ? h3.textContent.trim() : item.folder;
+            const href = card && card.id
+                ? '#' + encodeURIComponent(card.id)
+                : 'https://github.com/' + OWNER + '/' + REPO + '/tree/main/' + encodeURIComponent(item.root) + '/' + encodeURIComponent(item.folder);
+            const external = !(card && card.id);
+            return '<a class="ru-item" href="' + href + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : ' data-card="' + esc(card.id) + '"') + '>' +
+                '<div class="ru-top"><span class="ru-tag">' + esc(ROOTS[item.root]) + '</span><span class="ru-when">' + esc(ago(item.date)) + '</span></div>' +
+                '<div class="ru-title">' + esc(title) + '</div>' +
+                '<div class="ru-date">Updated ' + esc(niceDate(item.date)) + '</div></a>';
+        }).join('');
+        list.querySelectorAll('a[data-card]').forEach(a => a.addEventListener('click', e => {
+            e.preventDefault();
+            history.replaceState(null, '', '#' + encodeURIComponent(a.dataset.card));
+            if (typeof openFromHash === 'function') openFromHash();
+        }));
+        box.hidden = false;
+        // show the menu entries only once the section has something to show
+        ['nav-recent-updates', 'mobile-nav-recent-updates'].forEach(function (id) { const b = document.getElementById(id); if (b) b.hidden = false; });
+    }
+
+    // The section sits at the very end of the page, so it can never reach the usual "active section" band.
+    // Highlight the Updates menu item whenever the page is scrolled to the bottom, and hand back to the right item when it is not.
+    function syncUpdatesMenu() {
+        const btn = document.getElementById('nav-recent-updates');
+        if (!btn || btn.hidden) return;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6;
+        const isActive = btn.classList.contains('font-bold');
+        if (!atBottom && !isActive) return;
+        const order = ['home', 'uipath', 'power-platform', 'copilot-studio', 'python', 'insights'];
+        let activeId = null;
+        if (atBottom) activeId = 'recent-updates';
+        else order.forEach(function (id) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.3) activeId = id; });
+        order.concat('recent-updates').forEach(function (id) {
+            const b = document.getElementById('nav-' + id); if (!b) return;
+            const on = id === activeId;
+            b.classList.toggle('text-white', on); b.classList.toggle('font-bold', on); b.classList.toggle('text-zinc-400', !on);
+        });
+    }
+    window.addEventListener('scroll', syncUpdatesMenu, { passive: true });
+
+    function start() { loadItems().then(render).catch(function () { /* stay hidden */ }); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); });
+    else setTimeout(start, 0);
+})();
+</script>
 </body>
 </html>
