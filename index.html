@@ -993,16 +993,21 @@ A production-grade, end-to-end invoice processing automation built on UiPath's R
                             <span class="tech-badge">UiPath Studio</span>
                             <span class="tech-badge">CMMS equipment dashboard (web-based)</span>
                             <span class="tech-badge">UiPath Excel Activities</span>
+                            <span class="tech-badge">UiPath Mail Activities</span>
                             <span class="tech-badge">Outlook</span>
+                            <span class="tech-badge">HTML email template</span>
                             <span class="tech-badge">Date and time comparison logic</span>
                             <span class="tech-badge">Python (Streamlit)</span>
+                            <span class="tech-badge">SQLite</span>
                         </div>
                         
                         <div class="text-white text-base leading-relaxed space-y-4">
                             <p><b>Overview:</b> 
 This portfolio project simulates a healthcare equipment maintenance and calibration workflow for a hospital radiology department.
 
-The solution automates the monitoring of equipment maintenance and calibration schedules. Instead of relying on staff to manually review spreadsheets or dashboards, a UiPath robot checks equipment records against defined business rules and automatically sends notifications when maintenance or calibration is due or overdue.                            </p>
+The solution automates the monitoring of equipment maintenance and calibration schedules. Instead of relying on staff to manually review spreadsheets or dashboards, a UiPath robot checks each equipment record against today's date and sends an Outlook alert for every overdue item. Each subject names the overdue item and its date, and the email lists the full equipment details and notes.
+
+A Streamlit dashboard highlights what is overdue or due soon, charts the schedule by month, and lets the team filter the inventory and download it as CSV.                            </p>
 
                         <a href="https://github.com/bacdillon/AutomationPlayground/blob/main/UiPath/Medical%20Equipment%20Maintenance%20%26%20Calibration/README.md" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
                             <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
