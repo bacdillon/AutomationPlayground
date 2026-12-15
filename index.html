@@ -661,13 +661,13 @@ a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow
     <nav class="sticky top-0 w-full z-[9999] bg-black/90 backdrop-blur-md border-b border-zinc-800 shadow-2xl">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
             <!-- Branding -->
-            <div onclick="scrollToSection('home')" class="text-xl font-extrabold tracking-wider text-white uppercase cursor-pointer no-shadow-btn flex items-center gap-2 group">
+            <a href="./" onclick="goHome(event)" aria-label="Automation Playground, back to the main page" class="text-xl font-extrabold tracking-wider text-white uppercase cursor-pointer no-shadow-btn flex items-center gap-2 group">
                 <span style="color:#a3afc4">AUTOMATION PLAYGROUND</span>
-            </div>
+            </a>
             
             <!-- Desktop Menu Options -->
             <div class="hidden lg:flex items-center space-x-5 xl:space-x-8 text-sm font-medium whitespace-nowrap">
-                <button onclick="scrollToSection('home')" id="nav-home" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Home</button>
+                <button onclick="goHome(event)" id="nav-home" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Home</button>
                 <button onclick="scrollToSection('recent-updates')" id="nav-recent-updates" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none" hidden>Updated</button>
                 <button onclick="scrollToSection('uipath')" id="nav-uipath" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">UiPath</button>
                 <button onclick="scrollToSection('power-platform')" id="nav-power-platform" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Power Platform</button>
@@ -692,7 +692,7 @@ a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow
 
         <!-- Mobile Drawer Menu -->
         <div id="mobile-menu" class="hidden lg:hidden bg-zinc-950 border-b border-zinc-900 px-6 py-4 space-y-3">
-            <button onclick="handleMobileNav('home')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Home</button>
+            <button onclick="goHome(event)" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Home</button>
             <button onclick="handleMobileNav('recent-updates')" id="mobile-nav-recent-updates" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none" hidden>Updated</button>
             <button onclick="handleMobileNav('uipath')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">UiPath</button>
             <button onclick="handleMobileNav('power-platform')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Power Platform</button>
@@ -2975,6 +2975,18 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
             if (el) {
                 el.scrollIntoView({ behavior: 'smooth' });
             }
+        }
+
+        // Brand and Home: return to the main page (top), clearing any deep link, highlight, filter or open preview
+        function goHome(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            try { closeVideoModal(); closeImageModal(); } catch (err) { /* modals not open */ }
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+            try { resetAllFilters(); } catch (err) { /* filters unavailable */ }
+            document.querySelectorAll('.showcase-card.link-target').forEach(c => c.classList.remove('link-target'));
+            if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function handleMobileNav(id) {
