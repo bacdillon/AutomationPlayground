@@ -1,104 +1,114 @@
 # Event Proposal Approval & Notification
 
-## 1. Project Overview
+## Project Overview
 
-This project automates the review of event and activity proposals for **Pedal Paradise**, a cycling business with its own SharePoint team site. Staff submit a proposal as an item in a SharePoint list. This starts an approval workflow that sends the request to an approver in Microsoft Teams and Outlook, records the decision against the proposal, and posts a notification to a Teams channel.
+This project is an automated approval workflow for event and activity proposals at Pedal Paradise. A proposal is entered as an item in a SharePoint list named **Event Activities**. A Power Automate flow then starts an approval, sends the request to the approver in Teams and Outlook, and posts the proposal details to a Teams channel.
 
-* **Use case:** Approving proposed events and activities such as workshops, group rides, safety days and cycling challenges
-* **Intended audience:** Staff who plan events, and the manager or coordinator who approves them
-* **Main technologies:** Microsoft SharePoint Online, Power Automate (cloud flow with Approvals), Microsoft Teams and Outlook
+The use case is a team that needs a controlled way to submit event proposals, such as the Bike Safety Inspection Day shown in the demo, and get a recorded decision.
 
-## 2. Business Problem & Objectives
+**Main technologies shown:** SharePoint Online list, Power Automate (cloud flow), Approvals (Teams and Outlook), Microsoft Teams channel messaging, Outlook email.
 
-### Problem
+## Business Problem & Objectives
 
-Event proposals involve budget, venue, participant numbers and sometimes external speakers, so they need a decision before going ahead. Without a defined process, proposals tend to be sent by email or chat, decisions are hard to trace, and the team may not know which events have been approved.
+Event proposals normally need a person to review the details, check the budget and date, and give a decision. The video does not show the previous manual process, but the flow suggests the intent is to avoid chasing approvers by message or email and to keep proposals and decisions in one place.
 
-### Objectives
+**Objectives**
 
-* Capture every proposal in one structured register with consistent fields
-* Send each new proposal to an approver automatically
-* Let the approver decide quickly from Teams or email, with the full details in front of them
-* Record the approval status against each proposal
-* Keep the team informed through a shared Teams channel
+- Capture each proposal in a structured list, with name, date, venue, participants, speaker, budget, proposal file and submitter.
+- Route each new proposal to an approver automatically.
+- Let the approver respond from Teams or from Outlook.
+- Notify the team in a Teams channel.
+- Keep an approval status and a run history for each proposal.
 
-## 3. Solution
+## Solution
 
-The **Event Activities** list on the Pedal Paradise SharePoint site works as the proposal register. It holds event name, event date, venue, participants, external speaker, budget, proposal reference, submitter, approval status and approver comments, and supporting documents can be attached. A Power Automate flow watches the list and handles the approval from start to finish.
+The solution starts when an item is created in the Event Activities list. The flow requests an approval, waits for the response, checks the outcome and posts a message to Teams.
 
-### End-to-End Workflow
+**End-to-end workflow**
 
-1. **Submit:** A staff member creates a new item in the Event Activities list, fills in the event details and attaches the proposal document (for example, a Cycling Safety Inspection Day guide in PDF). The approval status starts as *Pending*.
-2. **Trigger:** The flow starts automatically when the item is created.
-3. **Request approval:** The flow sends an Approve/Reject request titled "Do you want to approve this proposal?". The request includes the event name, budget, event date, submitter and a link back to the SharePoint item.
-4. **Review:** The approver sees the request in the Teams Approvals app and in Outlook. They can open the item, add comments and approve or reject.
-5. **Evaluate outcome:** A condition step checks whether the outcome equals *Approve* and follows the matching branch.
-6. **Record decision:** The proposal's Approval Status in SharePoint changes from *Pending* to *Approved* (or *Rejected*), so the register always shows the current state.
-7. **Notify:** The flow posts a message with the proposal details (event, date, venue, participants, proposal document and budget) to the team's Teams channel. The requester also receives a final status notification by email and in Teams.
+1. Open the Pedal Paradise SharePoint site, which holds the Event Activities list.
+2. Review the Power Automate flow behind it: it starts when an item is created, and its last step posts a message to a Teams channel.
+3. Add a new proposal, starting with the event name (Bike Safety Inspection Day).
+4. Enter the event date (2026-11-14), the venue (Pedal Paradise Workshop) and the number of participants (60).
+5. Select External Speaker as Yes and set the budget to 1,000.
+6. Enter the proposal file name (Safety_Inspection_Day.pdf).
+7. Choose the submitter from the people picker (BAC SAY RON). The approval status defaults to Pending.
+8. Open the supporting guide, a Cycling Safety Inspection Day checklist.
+9. Attach the guide and save the item.
+10. The new item appears in the list with the status Pending.
+11. In Power Automate, the flow starts an approval and waits for a response. It is tested manually using a recently used trigger.
+12. The approval is assigned to the approver and shows the event name, budget, date and submitter. A condition then checks whether the outcome equals Approve.
+13. While the flow is running, a request arrives in Teams Approvals with Approve and Reject buttons and the event details.
+14. The same request arrives by email in Outlook, with Approve and Reject options and a box for comments.
+15. The approver selects Approve.
+16. Teams shows a workflow post with the proposal details, and Teams Approvals shows the final status Approved with the request and approval times.
+17. Outlook shows an Approved email confirming the decision.
+18. Back in SharePoint, the list shows the item as Approved.
+19. The Teams channel post lists the event name, date, venue, participants, file and budget.
+20. The flow overview lists the latest run as Succeeded. All four steps succeeded and the approval step took 36 seconds.
+21. The run outputs show the approver, the response (Approve), the outcome and the approval ID. The overview shows an average run duration of 58 seconds.
 
-## 4. Solution Architecture & Technologies
+## Solution Architecture & Technologies
 
 | Component | Role |
 |---|---|
-| **SharePoint Online (Event Activities list)** | Proposal register and data store. Typed columns cover number, currency, yes/no, person and choice fields, plus attachments for proposal documents. |
-| **SharePoint site page** | Pedal Paradise team site with news, event listings and a route map, giving context for the events being proposed |
-| **Power Automate cloud flow** | "New Event Activities Flow": the trigger, approval, condition and notification logic |
-| **Power Automate Approvals** | Sends the Approve/Reject request, waits for a response and returns the outcome, approver, timestamps and comments |
-| **Microsoft Teams** | Approvals app for reviewing and responding, and a team channel for workflow notifications |
-| **Outlook** | Approval request and final status emails |
+| SharePoint Online site (Pedal Paradise) | Hosts the Event Activities list and the attached proposal document |
+| Event Activities list | Stores proposals: event name, date, venue, participants, external speaker, budget, proposal, submitted by, approval status |
+| Power Automate flow (New Event Activities Flow) | Trigger on item created, approval, condition, Teams post |
+| Approvals (Teams and Outlook) | Delivers the Approve or Reject request and records the response |
+| Microsoft Teams channel (Alfred Bot Channel, General) | Receives the proposal notification posted by the flow |
+| Outlook | Delivers the approval request and the confirmation email |
 
 ```mermaid
 flowchart LR
-    A[Staff submits proposal<br/>SharePoint list item] --> B[Power Automate<br/>When an item is created]
-    B --> C[Start and wait<br/>for an approval]
-    C --> D{Outcome =<br/>Approve?}
-    D -- Yes --> E[Status: Approved]
-    D -- No --> F[Status: Rejected]
-    E --> G[Post message to<br/>Teams channel]
-    F --> G
-    C -. request .-> H[Approver in<br/>Teams / Outlook]
+    A[New item in Event Activities list] --> B[Start and wait for an approval]
+    B --> C[Approver responds in Teams or Outlook]
+    C --> D{Outcome equals Approve?}
+    D --> E[Post message in Teams channel]
+    D --> F[List shows Approved]
 ```
 
-## 5. Controls & Validation
+The branch contents of the condition are not opened in the video, so the diagram shows only what was demonstrated.
 
-* **Structured data entry:** The list uses typed fields (number for participants, currency for budget, yes/no for external speaker, person picker for submitter), so proposals come in a consistent format
-* **Default status:** New proposals start as *Pending*, so nothing counts as approved until a decision is made
-* **Approval logic:** An Approve/Reject approval (first to respond) is required before the proposal status changes
-* **Business rule on outcome:** A condition checks the approval outcome and routes the flow to the approved or rejected path
-* **Human-in-the-loop:** A named approver reviews each proposal with its details and a link to the source item, and can add comments
-* **Audit trail:** Approval history in Teams shows each request with its status and date. Flow run history records the approver, response, request and response timestamps, and outcome for every run.
-* **Status visibility:** The list shows Approved, Rejected and Pending status labels, so the register shows the outcome of every proposal
+## Controls & Validation
 
-## 6. Business Value
+- **Human approval:** every proposal waits for a named approver before the outcome is decided.
+- **Approve or Reject:** the approval offers both responses, and the flow waits for the first response.
+- **Outcome condition:** a condition checks whether the outcome equals Approve.
+- **Default status:** new items start as Pending.
+- **Audit trail:** the flow run history lists each run, its steps, their duration and the approval outputs, including the approval ID and completion date.
+- **Comments:** the Outlook request includes a comments box for the approver.
 
-* **Less manual work:** Approval requests and notifications go out automatically when a proposal is submitted
-* **Faster decisions:** Approvers can respond straight from Teams or email, without searching for the proposal
-* **Better visibility:** Every proposal and its status sits in one list, and the team channel gets updates on submissions
-* **Consistency:** Every proposal collects the same information and goes through the same approval steps
-* **Accountability:** Decisions are tied to a named approver with timestamps and can be traced back later
+No input validation rules or error handling were shown.
 
-## 7. Skills Demonstrated
+## Business Value
 
-* Business process analysis and workflow design for approvals
-* SharePoint list design with appropriate column types and a status lifecycle
-* Power Automate cloud flow development (SharePoint trigger, Approvals, conditions, Teams actions)
-* Using dynamic content to build approval requests and notifications from list data
-* Microsoft 365 integration across SharePoint, Teams and Outlook
-* Testing and validating flows using run history and approval outputs
+- Proposals and decisions are kept in one SharePoint list instead of scattered messages.
+- Approvers can respond from the tool they already use, Teams or Outlook.
+- The team sees new proposals in a Teams channel.
+- The run history gives a record of each decision.
+- The approval in the demo completed in 36 seconds, and the flow overview showed an average run duration of 58 seconds.
 
-## 8. Future Enhancements
+## Skills Demonstrated
 
-The following are **potential future enhancements**, not existing functionality:
+- Process analysis and approval workflow design
+- Power Automate cloud flow building and testing
+- SharePoint list design, including attachments and a people picker
+- Teams and Outlook approvals and channel notifications
+- Run history review for monitoring
 
-* **Budget-based routing:** Send higher-budget proposals or those with external speakers to an additional approver
-* **Richer notifications:** Include the decision and approver comments in the Teams message, and clean up the wording (for example, "has submitted" in place of "has subitted")
-* **Write back comments:** Save the approver's comments to the Approver Comments column automatically
-* **Validation rules:** Make key fields such as event date, venue and budget required, and block event dates in the past
-* **Duplicate check:** Warn when a proposal with the same event name and date already exists
-* **Reporting:** Add a view or dashboard showing proposals by status, month and total approved budget
+## Future Enhancements
 
----
+These are potential future enhancements, not existing functionality.
 
-## Summary
+- Show or confirm what the If yes and If no branches do, including a rejection notice to the submitter.
+- Make sure the Approval Status column is updated from the flow result. The video does not show which step does this.
+- Check duplicate rows. Two similar Bike Safety Inspection Day items appeared in the list, one Pending and one Approved, and the cause was not shown.
+- Add input validation for date, participants and budget.
+- Convert the proposal field to a file link or attachment reference instead of free text.
+- Add reminders or escalation if the approver does not respond.
+- Add error handling and failure alerts for the flow.
 
-An automated approval workflow for event proposals at Pedal Paradise, a cycling business. Staff submit proposals with budget, venue, participants and supporting documents to a SharePoint list. A Power Automate flow sends each proposal to an approver in Teams and Outlook, evaluates the decision, updates the proposal status and posts a notification to the team channel. The solution replaces informal requests with a consistent, traceable approval process.
+## Final Summary
+
+Event Proposal Approval and Notification replaces ad hoc proposal handling with a Power Automate flow. A new Event Activities item triggers an approval sent through Teams and Outlook, then a Teams channel post. The list shows the decision, and the run history records the outcome, step results and timing. It gives Pedal Paradise a clear, traceable approval path.
