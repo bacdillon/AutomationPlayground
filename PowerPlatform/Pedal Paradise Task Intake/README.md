@@ -1,115 +1,108 @@
 # Pedal Paradise Task Intake
 
-**Vibe coding a Power Apps canvas app without a Premium licence**
+A Power Apps canvas app, built by prompting Claude to write the screen as YAML, that lets staff of a cycling business describe tasks that slow the team down and saves each submission to a SharePoint list.
 
-## 1. Project Overview
+## Project Overview
 
-Pedal Paradise Task Intake is a Power Apps canvas app that lets staff at Pedal Paradise, a cycling business, report tasks that slow the team down, so they can be reviewed for streamlining or automation. Each submission is saved to a SharePoint list, and a second screen shows all submitted tasks with a running total of hours spent each week. The app was "vibe coded": its two screens were generated as Power Apps YAML by an AI assistant from a plain-language description, then pasted into Power Apps Studio. It uses only SharePoint, a standard connector, so it runs without a Power Apps Premium licence.
+The project has three parts that work together:
 
-* **Use case:** Collecting and reviewing time-consuming tasks as candidates for process improvement
-* **Intended audience:** Pedal Paradise staff who submit tasks, and the person reviewing them for streamlining
-* **Main technologies:** Power Apps (canvas app), SharePoint Online ("Customer Intake List"), Power Apps YAML (`.pa.yaml`) screen code, Visual Studio Code, and Claude (used to generate the YAML)
-* **Licensing:** Standard connectors only (SharePoint), with no Premium connectors or Dataverse
+- **AI-assisted build:** a prompt in Claude asks for the YAML of a modern Power Apps page that collects task information and patches it onto a Microsoft list named `CustomerIntake`. The prompt lists each question with its SharePoint column name and type.
+- **Power Apps canvas app ("Pedal Paradise Task Intake"):** an intake screen with a five-question form, and a records screen that lists what has been submitted.
+- **SharePoint list ("Customer Intake List"):** the data store on the Pedal Paradise team site, where each submission appears as a new row.
 
-## 2. Business Problem & Objectives
+**Use case:** helping a cycling business find tasks worth streamlining or automating by capturing what the task is, how many hours it takes each week, and whether it is repetitive and follows a logical process.
 
-### Problem
+**Main technologies shown:** Claude, Power Apps Studio (canvas app), Power Apps YAML (code view), Visual Studio Code, SharePoint Online list, Microsoft Power Fx patching (as described in the prompt).
 
-Repetitive, time-consuming tasks are often known only to the people who do them. Without a simple way to report them, there is no shared list of where time goes each week, and it is hard to judge which tasks are worth streamlining or automating.
+## Business Problem & Objectives
 
-### Objectives
+Before a team can decide what to automate, it needs a consistent picture of the work people do and how much time it takes. The demo does not show how this information was collected before, so the points below describe the objectives the solution addresses.
 
-* Give staff a quick, structured way to describe a task and how long it takes
-* Capture whether the task is repetitive and follows a logical process, which are key signs it could be automated
-* Record the steps of the process when it does follow a clear pattern
-* Store every submission in SharePoint
-* Show all submissions and total weekly hours in one view
-* Build the app quickly by describing it in plain language, and keep it within standard Microsoft 365 licensing
+**Objectives**
 
-## 3. Solution
+- Capture task details in one consistent, easy-to-complete form.
+- Record the facts that matter for automation: weekly hours, how repetitive the task is, and whether it follows a logical process.
+- Ask for the detailed steps only when they are relevant, so the form stays short.
+- Store every submission in SharePoint and let the team review the results in the app.
 
-The app has two screens, reached through **New intake** and **View records** buttons at the top.
+## Solution
 
-**Intake screen ("Pedal Paradise Task Intake")** asks four questions, with an optional fifth:
+**End-to-end workflow**
 
-1. Description of task (required)
-2. Hours spent on this task each week (required, numeric)
-3. Is it repetitive? (required: Yes, No or Sometimes)
-4. Does the process follow a logical process? (checkbox: "Yes, it follows clear, consistent steps")
-5. Describe the repetitive process (required, appears only when question 4 is ticked)
+1. The demo opens on the Pedal Paradise SharePoint team site, which lists upcoming events and has a Customer Intake List in the left navigation.
+2. In Claude, a prompt asks for the YAML code of a Power Apps page that saves a user's answers to the `CustomerIntake` list. It names each field and column type: Description (multi-line text), WeeklyHours (number), Repetitive (choice), LogicalProcess (yes/no) and RepetitiveProcessDescription (multi-line text). It asks for a modern, sleek design, and for the logical process question to be a checkbox that reveals the next field when ticked.
+3. Claude checks current control versions, creates a file named `CustomerIntakeScreen.pa.yaml` and describes the result as a centered white card with rounded corners on a light page.
+4. In Power Apps Studio, the "View code" option on the screen shows the YAML for the intake screen and then the records screen, including the title "Pedal Paradise Task Intake" and the subtitle "Tell us about a task that slows the team down so we can look at streamlining it. Fields marked * are required."
+5. The same YAML opens in Visual Studio Code, with one file for the intake screen (`IntakeScreen.pa.yaml`) and one for the records screen (`RecordsScreen.pa.yaml`).
+6. Back in Studio, the records screen lists two existing submissions.
+7. The same two records appear in the SharePoint list, Customer Intake List.
+8. The intake form is then previewed. It starts empty, with four visible questions.
+9. A user enters a worked example: "Process cycling event registrations and send confirmation emails to riders" as the description.
+10. The user enters 8 hours a week and chooses Yes for "Is it repetitive?" from a dropdown of Yes, No or Sometimes.
+11. Ticking "Yes, it follows clear, consistent steps" reveals a fifth, required question, "Describe the repetitive process".
+12. The user enters the steps: "Export registrations from the online form, check payment received, assign bib number, update the participant list in Excel, send confirmation email with race pack details." and selects Submit.
+13. The Submit button shows "Submitting..." with the buttons disabled, then a green banner reads "Thanks! Your intake has been submitted."
+14. The View records screen now shows three records and 15 total hours per week (8 + 4 + 3), with a search box for descriptions. Each record shows its hours, repetitive answer, logical process answer and submission date (22 Oct 2026).
+15. The new record also lists its process steps. The other two show "No defined process recorded".
+16. In SharePoint, the Customer Intake List now has the new row: Weekly Hours 8, Repetitive "Yes", Logical Process ticked and the repetitive process description filled in.
 
-**Records screen ("Pedal Paradise · Intake Records")** lists every submission with its weekly hours, repetitive and logical process answers, submission date and process description, and shows a summary line such as "3 records · 15 total hours per week". It also has a search box for descriptions.
-
-### End-to-End Workflow
-
-1. **Generate the screens:** A prompt describing the SharePoint list, its columns and the required questions is given to Claude, which produces YAML for the intake screen (`IntakeScreen.pa.yaml`) and the records screen (`RecordsScreen.pa.yaml`).
-2. **Build the app:** The YAML is reviewed in Visual Studio Code and pasted into Power Apps Studio, creating the two screens in the "Pedal Paradise Task Intake" app.
-3. **Submit a task:** In the demo, a staff member describes "Process cycling event registrations and send confirmation emails to riders", enters 8 hours a week, selects Yes for repetitive and ticks the logical process box.
-4. **Describe the process:** The fifth question appears, and the user lists the steps (export registrations, check payment, assign bib number, update the participant list in Excel, send a confirmation email).
-5. **Save:** The app shows "Submitting…" while saving, then "Thanks! Your intake has been submitted." and clears the form.
-6. **Review:** The records screen now shows 3 records and 15 total hours per week, with the new task at the top.
-7. **Confirm in SharePoint:** The **Customer Intake List** on the Pedal Paradise SharePoint site shows the new item with its Description, Weekly Hours, Repetitive, Logical Process and Repetitive Process Description values.
-
-## 4. Solution Architecture & Technologies
+## Solution Architecture & Technologies
 
 | Component | Role |
 |---|---|
-| **Power Apps canvas app** | "Pedal Paradise Task Intake": the intake form and records screens |
-| **SharePoint Online** ("Customer Intake List") | Stores each submission in typed columns (multi-line text, number, choice, yes/no). As a standard connector, it keeps the app free of Premium licensing |
-| **Power Apps YAML** (`.pa.yaml`) | Code that defines each screen's layout, modern controls and formulas, pasted into Power Apps Studio |
-| **Claude** | AI assistant used to generate the screen YAML from a written specification |
-| **Visual Studio Code** | Used to review the generated YAML files before pasting them into the app |
+| Claude | Generates the YAML for the intake screen from a written prompt that lists the fields, types and design goals |
+| Power Apps Studio (canvas app) | Hosts the "Pedal Paradise Task Intake" app, with an intake screen and a records screen, and lets the YAML be viewed and pasted |
+| Power Apps YAML | Text definition of the screen: controls, layout, labels, colours and properties |
+| Visual Studio Code | Used to open and read the generated `.pa.yaml` files |
+| SharePoint list | "Customer Intake List" on the Pedal Paradise team site, with columns Description, Weekly Hours, Repetitive, Logical Process and Repetitive Process Description |
 
 ```mermaid
 flowchart LR
-    A[Written spec<br/>list + columns + questions] --> B[Claude<br/>generates .pa.yaml]
-    B --> C[VS Code<br/>review]
-    C --> D[Power Apps Studio<br/>paste screens]
-    D --> E[Intake screen]
-    E -->|submit| F[(SharePoint<br/>Customer Intake List)]
-    F --> G[Records screen<br/>list + total hours]
+    A[Prompt in Claude] --> B[Generated YAML]
+    B --> C[Power Apps canvas app]
+    D[User] --> C
+    C --> E[SharePoint list]
+    E --> C
 ```
 
-## 5. Controls & Validation
+**Not shown:** the Power Fx formulas that patch the list, how the app connects to SharePoint, and the licence used. The demo does not show whether the app was shared or published to other users. The app is shown in Power Apps Studio preview.
 
-* **Required fields:** The description, weekly hours, repetitive answer and (when shown) process description are marked with an asterisk as required
-* **Typed inputs:** Weekly hours uses a number field, and "Is it repetitive?" uses a fixed list of Yes, No and Sometimes
-* **Conditional logic:** The process description question appears only when the user confirms the task follows a logical process
-* **Submission feedback:** The Submit button shows "Submitting…" and is disabled while saving, then a success message confirms the save and the form clears
-* **Data written to typed columns:** Each answer is saved to the matching SharePoint column, as shown in the Customer Intake List
-* **Up-to-date records:** The records screen refreshes the SharePoint list when it opens (`Refresh('Customer Intake List')` in its `OnVisible` property)
+## Controls & Validation
 
-## 6. Business Value
+Only a few controls are visible in the demo:
 
-* **Better visibility:** Everyone can see which tasks take time and how many hours they add up to each week
-* **Better prioritization:** Repetitive, rule-based tasks with a clear process are easy to spot as automation candidates
-* **Consistency:** Every task is reported with the same questions and stored in the same format
-* **Less manual collection:** Task information goes straight into SharePoint, with no spreadsheets or emails to gather
-* **Faster app building:** Vibe coding the screens as YAML from a written spec speeds up building a modern, styled interface
-* **Lower cost:** Using SharePoint as the data source means the app needs no Power Apps Premium licence, so it can be rolled out to staff with standard Microsoft 365 licences
+- **Required fields:** the description, weekly hours, repetitive choice and process description are marked with an asterisk as required.
+- **Conditional field:** the process description question appears only when the logical process box is ticked.
+- **Controlled choices:** the repetitive question is a dropdown with Yes, No and Sometimes, and the hours field is a number input.
+- **Submission feedback:** the Submit button shows "Submitting..." and a confirmation banner appears afterwards.
+- **Reset option:** a Clear button is available on the form.
+- No approvals, error messages or retry handling were visible.
 
-## 7. Skills Demonstrated
+## Business Value
 
-* Process improvement analysis (identifying automation candidates)
-* Power Apps canvas app design with modern controls
-* Writing and using Power Apps YAML (`.pa.yaml`) screen definitions
-* Vibe coding: AI-assisted development that turns a plain-language specification into working app code
-* Licence-aware solution design using standard connectors (SharePoint) instead of Premium ones
-* SharePoint list design with typed columns
-* Form design with required fields, conditional questions and submission feedback
-* Summary reporting with record counts and totals
+- Gives a business a simple, structured way to collect candidate tasks for automation from the people who do the work.
+- Captures weekly hours, so tasks can be compared by time spent. The records screen totals them (15 hours a week across three tasks in the demo).
+- Keeps the data in SharePoint, where the team can sort, filter and review it with tools it already uses.
+- Shows a practical, quick way to produce a clean app screen by describing it to an AI assistant instead of building every control by hand.
 
-## 8. Future Enhancements
+## Skills Demonstrated
 
-The following are **potential future enhancements**, not existing functionality:
+- Business analysis: turning a process discovery need into a short intake form with the right questions.
+- Prompt writing: describing fields, column types, conditional behaviour and design goals clearly enough for Claude to generate a working screen.
+- Power Apps canvas app work: reading and using YAML, form controls, a records list with search, and SharePoint integration.
+- Reviewing generated code in Visual Studio Code and Power Apps Studio.
+- Testing the solution end to end, from the form through to the SharePoint list.
 
-* **Rename the list:** The list is called "Customer Intake List" but holds internal task submissions, so a name like "Task Intake" would be clearer
-* **Capture the submitter and department:** Record who submitted each task, which helps follow-up and reporting
-* **Scoring:** Add a simple automation score based on hours, repetitiveness and logical process, and sort the records by it
-* **Review status:** Add a status (New, Under Review, Approved, Automated) so reviewers can track each idea
-* **Notifications:** Use Power Automate to alert the reviewer when a new task is submitted
-* **Publish the app:** Publish it and add it to the Pedal Paradise SharePoint site so staff can use it outside the studio
+## Future Enhancements
 
-## Summary
+These are potential improvements, not current functionality:
 
-Pedal Paradise Task Intake is a Power Apps canvas app that helps a cycling business find tasks worth streamlining. Staff describe a task, its weekly hours, whether it is repetitive and, if it follows clear steps, the process itself. Submissions are saved to a SharePoint list and shown on a records screen with total weekly hours. Vibe coded from YAML generated with Claude, and built on SharePoint, it runs without a Power Apps Premium licence.
+- Keep the New intake and View records buttons fixed above the form. When the form is scrolled, they overlap the page title and subtitle.
+- Show the process description in SharePoint list views by default. The column heading is truncated and the earlier records have empty Logical Process and process description values.
+- Add a way to edit or delete a submission from the app.
+- Add a status or priority column so the team can track which tasks are reviewed, approved or automated.
+- Estimate an automation score from weekly hours, repetitiveness and logical process answers to help rank tasks.
+
+## Final Summary
+
+Pedal Paradise Task Intake is a Power Apps canvas app, built from Claude-generated YAML, that captures tasks a cycling business could streamline. Users describe a task, its weekly hours and whether it is repetitive, with extra detail only when needed. Submissions are saved to a SharePoint list and shown in the app. The demo proves the full path from prompt to working form to stored records.
