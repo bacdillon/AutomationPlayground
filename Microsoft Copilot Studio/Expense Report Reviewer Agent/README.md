@@ -1,104 +1,103 @@
 # Expense Report Reviewer Agent
 
-## 1. Project Overview
+## Project Overview
 
-The Expense Report Reviewer Agent is an AI agent in Microsoft Teams that checks an employee's expense report before it goes to a manager. The employee uploads their Excel expense report in a chat, and the agent reads it, looks for duplicate items, checks that each expense has the right accounting code, and returns a clear summary of what needs to be fixed.
+The Expense Report Reviewer Agent is an AI agent in Microsoft Teams that checks an employee's expense report before it goes to a manager. The employee uploads an Excel expense report in a chat, and the agent reads it, looks for duplicate items, checks the accounting code on each expense, and returns a clear summary of what needs to be fixed.
 
-* **Use case:** Pre-submission review of travel and expense reports
-* **Intended audience:** Employees preparing expense claims, and the finance teams and managers who approve them
-* **Main technologies:** An AI agent used through Microsoft Teams chat, reviewing an Excel (.xlsx) travel expense report
+The use case shown is a travel expenses report for an employee named Nellie, with 12 expense items and a total of $5,058.89.
 
-## 2. Business Problem & Objectives
+**Main technologies shown:** Microsoft Teams (agent chat), an AI agent, Excel expense report upload and reading, structured response formatting. The video does not show how the agent was built, so the agent platform and model are not named here.
 
-### Problem
+## Business Problem & Objectives
 
-Expense reports often contain mistakes such as items entered twice or expenses filed under the wrong accounting code. These errors are usually found late, by a manager or finance reviewer, which means reports get sent back, corrected and resubmitted. Checking every line by hand is slow and repetitive.
+An expense report normally needs a person to check it for repeated claims and wrong accounting codes before approval. The video does not show the manual process, but the agent suggests the aim is to catch these errors before the report reaches the manager.
 
-### Current Process
+**Objectives**
 
-The employee fills in an Excel "Travel Expenses Report" with each item's vendor, date, amount and accounting code, then submits it to their manager for approval.
+- Let employees check their own expense report before submitting it.
+- Detect duplicate expense items.
+- Check that each expense has the right accounting code for the type of spend.
+- Return a clear list of what to fix, so the manager receives a cleaner report.
 
-### Objectives
+## Solution
 
-* Catch common errors before the report reaches the manager
-* Flag duplicate expense items for the employee to confirm
-* Check each item against the correct accounting codes
-* Give the employee a clear, actionable summary of what to fix
-* Make the review available inside Teams, where employees already work
+The employee chats with the agent in Teams, uploads the report, and receives the review in the same conversation.
 
-## 3. Solution
+**End-to-end workflow**
 
-The employee chats with the agent in Teams and shares the expense report file. The agent works through the report in stages, posting progress messages as it goes.
+1. Open the chat with Expense Report Reviewer Agent in Teams. The agent greets the user and asks how it can help.
+2. The employee asks the agent to take a look at their report.
+3. The agent replies that the expense report must be uploaded to the chat window.
+4. The employee attaches an Excel file, a travel expenses report. Teams notes that it is uploading a copy because a file with the same name is already shared in a Teams chat.
+5. The report is sent in the chat.
+6. The agent says it is reading the expense report and asks the user to wait.
+7. The agent confirms it has read the report and will perform a few checks for errors.
+8. The chat then waits while the agent works.
+9. The first result is a duplicate check: Singapore Airlines appears twice, on 2025-11-14 and 2025-11-15, for $850.00 each.
+10. The agent keeps reviewing every line item. No new message appears for a while.
+11. The main response arrives: a full classification review of all 12 expense items.
+12. The response includes the agent's own working notes, as it checks each item against the accounting codes.
+13. Every item is listed with its vendor, date, amount, accounting code and a Correct or Incorrect status.
+14. Eleven items are marked Correct. NTUC FairPrice, a supermarket, is coded 5007 Office Supplies and is marked Incorrect.
+15. The agent says the code should change to 5001 Meals & Entertainment.
+16. Finally, the agent gives a summary for the employee, Nellie, submitted 2025-11-23, with a total of $5,058.89.
+17. The summary lists the duplicate item and the misclassified item, confirms the other 10 items are fine, and asks the employee to fix both before submitting the report to the manager.
 
-### End-to-End Workflow
-
-1. **Start the review:** The employee asks the agent to look at their report, and the agent asks them to upload it to the chat.
-2. **Upload:** The employee attaches the Excel file "Travel Expenses Report".
-3. **Read the report:** The agent confirms it is reading the report, then that it has read it and will run checks for errors.
-4. **Check for duplicates:** The agent flags items that look like duplicates. In the demo, it finds two Singapore Airlines charges of $850.00 on 2025-11-14 and 2025-11-15.
-5. **Check accounting codes:** The agent reviews all 12 items against their accounting codes (for example 5001 Meals & Entertainment, 5002 Airfare, 5003 Ground Transportation, 5004 Hotel & Lodging and 5007 Office Supplies). It shows a table marking each item Correct or Incorrect, and it flags NTUC FairPrice ($999.99), coded as 5007 Office Supplies, for recoding to 5001 Meals & Entertainment.
-6. **Summarize:** The agent posts an "Expense Report Review Summary" with the employee name, submission date and report total ($5,058.89), a table of duplicate items, a table of misclassified items with the current and correct codes, an "Action Required" note for each issue, and confirmation that the remaining 10 items have no issues.
-7. **Fix and submit:** The employee is asked to address the flagged items before submitting the report to their manager for approval.
-
-## 4. Solution Architecture & Technologies
+## Solution Architecture & Technologies
 
 | Component | Role |
 |---|---|
-| **AI agent** ("Expense Report Reviewer Agent") | Reads the report, applies the review checks and writes the findings |
-| **Microsoft Teams** | The chat interface where employees interact with the agent and upload files |
-| **Excel expense report** (.xlsx) | The input: a travel expense report with vendor, date, amount and accounting code for each item |
-| **Accounting code reference** | The codes used to judge each item. A citation marker on the recommended code suggests the agent draws on a reference source. |
+| Microsoft Teams chat | Where the employee talks to the agent and uploads the report |
+| Expense Report Reviewer Agent | Reads the report, runs the checks and writes the review |
+| Excel expense report (Travel Expenses Report) | The input: vendor, date, amount and accounting code per item |
+| Accounting codes (5001 Meals & Entertainment, 5002 Airfare, 5003 Ground Transportation, 5004 Hotel & Lodging, 5007 Office Supplies) | Codes the agent compares each expense against |
+| Structured response | Review tables, action notes and a final summary |
 
 ```mermaid
 flowchart LR
-    A[Employee uploads<br/>Excel report in Teams] --> B[Agent reads<br/>the report]
+    A[Employee uploads Excel report in Teams] --> B[Agent reads the report]
     B --> C[Duplicate check]
     B --> D[Accounting code check]
-    C --> E[Review summary<br/>with actions required]
+    C --> E[Review summary in the chat]
     D --> E
-    E --> F[Employee fixes<br/>and submits to manager]
 ```
 
-The platform used to build the agent, and its knowledge sources, are not shown in the demonstration.
+The video does not show where the accounting code rules or the agent instructions are stored, so the diagram shows only what was demonstrated.
 
-## 5. Controls & Validation
+## Controls & Validation
 
-* **Duplicate detection:** Items with the same vendor, amount and code on close dates are flagged for the employee to confirm, not removed automatically
-* **Accounting code validation:** Every item is checked against the expected accounting code and marked Correct or Incorrect
-* **Explained recommendations:** Each flagged item comes with a reason and a suggested fix, such as the correct code to use
-* **Human-in-the-loop:** The agent recommends but does not change the report. The employee decides what to correct before submitting.
-* **Pre-approval checkpoint:** The review happens before the report goes to the manager, so errors are caught earlier in the process
+- **Duplicate detection:** the same vendor, amount and code on two consecutive dates is flagged, with a note to confirm whether two flights were taken or it was an accidental duplicate.
+- **Accounting code check:** each item is compared with the expected code for its type of spend and marked Correct or Incorrect.
+- **Human in the loop:** the agent recommends changes only. The employee decides and updates the report before submitting it.
+- **Clear status:** a short progress message tells the user when the agent is reading and when the checks begin.
 
-## 6. Business Value
+No approval routing, audit log or error handling was shown.
 
-* **Fewer rejected reports:** Duplicates and coding errors are caught before submission
-* **Less manual checking:** Employees and approvers do not need to review every line by hand
-* **Faster approvals:** Managers receive cleaner reports that need fewer corrections
-* **Consistency:** Every report is checked against the same rules and codes
-* **Better user experience:** The review happens in Teams, in plain language, with clear next steps
+## Business Value
 
-## 7. Skills Demonstrated
+- Catches a duplicate claim and a wrong accounting code before the manager sees the report.
+- Gives employees a quick self-check in the tool they already use, Teams.
+- Gives a consistent, readable summary: duplicates, misclassified items and items with no issues.
 
-* Finance process analysis for expense review and approval
-* AI agent design for document review in Microsoft Teams
-* Prompt and instruction design for multi-step checks and structured output
-* Business rule definition for duplicate detection and accounting code validation
-* Designing clear, actionable output (tables, status markers and action notes)
-* Testing an agent end to end with a realistic expense report
+## Skills Demonstrated
 
-## 8. Future Enhancements
+- Process analysis of expense report review
+- Designing a conversational AI agent with defined checks and a response format
+- Prompting an AI agent with business rules (duplicates and accounting codes)
+- Teams-based file upload and chat experience
 
-The following are **potential future enhancements**, not existing functionality:
+## Future Enhancements
 
-* **Hide the agent's internal reasoning:** In the demo, the agent posts its working notes into the chat (for example "Actually wait - STRICTLY DO NOT send any messages other than described in step…"). Its instructions should be tightened so only the final review is shown.
-* **Stop repeated runs:** After the summary, the agent starts reading the report again. It should finish once the summary is delivered.
-* **Review the code rules:** The agent recommends recoding a supermarket purchase (NTUC FairPrice, $999.99) from Office Supplies to Meals & Entertainment. That rule should be checked with finance, and large grocery purchases may need their own review.
-* **Clean up messages:** Fix the "upload your expense report to the the chat window" typo, and stop the user's message appearing with raw "<div>" tags.
-* **More checks:** Add receipt checks, policy limits per category, and date checks against the travel period.
-* **Hand-off:** Let the employee submit the corrected report for approval directly from the chat.
+These are potential future enhancements, not existing functionality.
 
----
+- Hide the agent's internal working notes. The video shows long drafting text, including the agent debating its own instructions, before the final response.
+- Check the typed request. The first message appears in the chat as wrapped markup around "take a look my report".
+- Confirm the duplicate rule. Two flights on consecutive days at the same amount may be genuine, so the agent asks the employee to verify.
+- Explain the one-code correction with a source reference, and review the rule that classifies a grocery store under Meals & Entertainment.
+- Check why a new "reading your expense report" message appears again after the summary.
+- Add more checks, such as receipts, policy limits and totals.
+- Send the cleaned report onward to the manager for approval.
 
 ## Final Summary
 
-The Expense Report Reviewer Agent is an AI agent in Microsoft Teams that reviews expense reports before they reach a manager. Employees upload their Excel report in a chat, and the agent checks every item for duplicates and incorrect accounting codes. It returns a clear summary with tables, status markers and action notes, such as a possible duplicate flight and a miscoded purchase. Errors are caught earlier, reducing rework for employees and approvers.
+The Expense Report Reviewer Agent helps employees check an expense report before submitting it. They upload an Excel file in Teams, and the agent finds a duplicate Singapore Airlines claim and a grocery purchase coded as Office Supplies. It returns a clear summary with the fixes needed, so managers receive a cleaner report with less manual checking.
