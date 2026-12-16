@@ -946,7 +946,7 @@ A production-grade, end-to-end invoice processing automation built on UiPath's R
                 </div>
 
                 <!-- CARD 6: Medical Equipment Maintenance & Calibration Tracker -->
-                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="uipath python microsoft-365">
+                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-show-docs="1" data-category="uipath python microsoft-365">
                     <div>
                         <div class="video-wrapper mb-6">
                             <iframe src="https://player.vimeo.com/video/1255420619?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Medical Equipment Maintenance & Calibration"></iframe>
@@ -2766,6 +2766,18 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                 const leftGroup = document.createElement('div');
                 leftGroup.className = 'card-actions';
                 leftGroup.appendChild(footer.firstChild);
+                // Only cards marked data-show-docs show the GitHub icon and "View docs" link
+                if (link && card.hasAttribute('data-show-docs')) {
+                    const docs = document.createElement('a');
+                    docs.className = 'card-link';
+                    docs.href = link.getAttribute('href');
+                    docs.target = '_blank';
+                    docs.rel = 'noopener noreferrer';
+                    docs.setAttribute('data-doc', '1');
+                    docs.title = 'View docs on GitHub';
+                    docs.innerHTML = '<i class="fab fa-github card-gh" aria-hidden="true"></i><span class="card-link-label">View docs</span>';
+                    leftGroup.appendChild(docs);
+                }
                 footer.appendChild(leftGroup);
                 const moreBtn = document.createElement('button');
                 moreBtn.type = 'button';
