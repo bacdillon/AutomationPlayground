@@ -1639,7 +1639,7 @@ This project is an inventory management application for Kiddy Lah! Toy Shop. It 
                         <div class="flex flex-wrap mb-4">
                             <span class="tech-badge">Microsoft Teams chat</span>
                             <span class="tech-badge">Expense Report Reviewer Agent</span>
-                            <span class="tech-badge">Excel expense report </span>
+                            <span class="tech-badge">Excel expense report (Travel Expenses Report)</span>
                             <span class="tech-badge">Accounting codes</span>
                             <span class="tech-badge">Structured response</span>
                         </div>
@@ -3238,32 +3238,54 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
         return res.json();
     }
 
-    async function loadItems() {
+    function readCache(ignoreAge) {
         try {
             const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-            if (c && Date.now() - c.t < TTL && Array.isArray(c.items)) return c.items;
+            if (c && Array.isArray(c.items) && (ignoreAge || Date.now() - c.t < TTL)) return c.items;
         } catch (e) { /* storage unavailable */ }
+        return null;
+    }
 
-        const commits = await getJSON(API + '/commits?per_page=30');
-        const found = new Map();                       // newest first, one entry per project folder
-        for (let i = 0; i < commits.length && found.size < MAX_ITEMS; i += 6) {
-            const batch = commits.slice(i, i + 6);
-            const details = await Promise.all(batch.map(c => getJSON(API + '/commits/' + c.sha).catch(() => null)));
-            details.forEach((d, k) => {
-                if (!d) return;
-                const date = batch[k].commit.committer.date;
-                (d.files || []).forEach(f => {
-                    const p = f.filename.split('/');
-                    if (p.length >= 3 && ROOTS[p[0]]) {
-                        const key = p[0] + '/' + p[1];
-                        if (!found.has(key)) found.set(key, { root: p[0], folder: p[1], date: date });
-                    }
+    async function loadItems() {
+        // 1) updates.json, written by the GitHub Action on every push (no API limit, same site)
+        try {
+            const r = await fetch('updates.json?v=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' });
+            if (r.ok) {
+                const j = await r.json();
+                if (j && Array.isArray(j.items)) return j.items;
+            }
+        } catch (e) { /* not published yet, or opened from a file: use the fallback below */ }
+
+        // 2) recent browser cache
+        const fresh = readCache(false);
+        if (fresh) return fresh;
+
+        // 3) GitHub API (60 requests per hour per visitor); on any failure fall back to the last saved list
+        try {
+            const commits = await getJSON(API + '/commits?per_page=30');
+            const found = new Map();                       // newest first, one entry per project folder
+            for (let i = 0; i < commits.length && found.size < MAX_ITEMS; i += 6) {
+                const batch = commits.slice(i, i + 6);
+                const details = await Promise.all(batch.map(c => getJSON(API + '/commits/' + c.sha)));
+                details.forEach((d, k) => {
+                    const date = batch[k].commit.committer.date;
+                    (d.files || []).forEach(f => {
+                        const p = f.filename.split('/');
+                        if (p.length >= 3 && ROOTS[p[0]]) {
+                            const key = p[0] + '/' + p[1];
+                            if (!found.has(key)) found.set(key, { root: p[0], folder: p[1], date: date });
+                        }
+                    });
                 });
-            });
+            }
+            const items = [...found.values()].slice(0, MAX_ITEMS);
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), items: items })); } catch (e) { /* ignore */ }
+            return items;
+        } catch (err) {
+            const stale = readCache(true);
+            if (stale) return stale;
+            throw err;
         }
-        const items = [...found.values()].slice(0, MAX_ITEMS);
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), items: items })); } catch (e) { /* ignore */ }
-        return items;
     }
 
     function cardFor(item) {
