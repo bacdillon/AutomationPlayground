@@ -2,8 +2,6 @@
 
 Bridging business needs and intelligent automation, working shoulder to shoulder with bots and AI agents. From business analysis and process design to RPA, Power Platform, Copilot Studio, Python, data analytics and GenAI.
 
-**[View the portfolio](https://bacdillon.github.io/AutomationPlayground/)** with demo videos for the projects.
-
 This repository holds the work behind the portfolio: 34 automation, AI agent and reporting projects. Almost every project folder has its own README covering the business problem and objectives, the solution and workflow, architecture and technologies, controls and validation, business value and skills demonstrated.
 
 | |  |
