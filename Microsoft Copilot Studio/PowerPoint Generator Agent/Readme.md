@@ -1,114 +1,87 @@
 # PowerPoint Generator Agent
 
-## 1. Project Overview
+## Project Overview
 
-The PowerPoint Generator Agent is a conversational AI agent that creates certificates of completion as PowerPoint files. A user describes what they need in plain language, or uploads a list of students in Excel, and the agent fills in a certificate template for each person, saves the file to SharePoint and returns a download link in the chat.
+PowerPoint Generator Agent is a Microsoft Copilot Studio agent that creates PowerPoint files, such as certificates of completion, from a chat request. A user describes the certificate they need, or attaches a student list in Students.xlsx, and the agent calls a flow named Generate New Certificate to produce each file and return a download link in the chat.
 
-* **Use case:** Generating personalized certificates of completion for course participants
-* **Intended audience:** Training coordinators, academies and HR or learning teams who issue certificates
-* **Main technologies:** Microsoft Copilot Studio (agent "PowerPoint Generator Agent"), Claude Sonnet 4.6 as the agent's model, an agent flow ("Generate New Certificate"), a PowerPoint template and SharePoint
+**Main technologies shown:** Microsoft Copilot Studio, Claude Sonnet 4.6, Copilot Studio agent flow (Generate New Certificate), PowerPoint, Excel (Students.xlsx), SharePoint (file path returned by the flow).
 
-## 2. Business Problem & Objectives
+## Business Problem & Objectives
 
-### Problem
+Training teams often prepare certificates one at a time by editing a presentation template by hand, which is repetitive and easy to get wrong when many students complete a course.
 
-Preparing certificates by hand means opening a template, typing each student's name, the course, the instructor and the date, then saving and sharing each file. For a full class this is slow and repetitive, and it is easy to make typing mistakes or miss someone.
+Objectives shown in the demo:
 
-### Objectives
+- Create a certificate of completion from a plain-language request.
+- Generate certificates for several students from one attached Excel list.
+- Hand the finished files back to the user in the same chat.
 
-* Create certificates from a simple chat request
-* Produce a whole class's certificates from one uploaded list
-* Use a consistent, branded template for every certificate
-* Store the files in SharePoint and give the user a link to each one
-* Remove manual editing of PowerPoint files
+## Solution
 
-## 3. Solution
+1. The user opens the agent in the Copilot Studio test pane. The overview shows the agent description and the Claude Sonnet 4.6 model.
+2. The user asks for a certificate for Nellie Nam for AB-730 Microsoft 365 for Business Users, instructed by Dr. Julien Bashir.
+3. The agent runs the Generate New Certificate flow with three inputs: Course Name, Instructor Name and Student Name.
+4. The flow completes in about four seconds and returns a full path as its output.
+5. The agent replies with the student, course and instructor, plus a Download Certificate link.
+6. The downloaded file opens in PowerPoint as a Copilot Academy certificate of completion showing the student name, course, instructor and completion date.
+7. For a bulk request, the user types "Create a new certificate for the students." and attaches Students.xlsx.
+8. The agent runs the flow once per student. Five runs appear in the flow panel, each completing in roughly three seconds.
+9. The agent confirms that all five certificates were generated and lists them in a table with student, course, instructor and a download link: Ethan Tan, Chloe Lim, Daniel Wong, Sophia Lee and Ryan Koh.
+10. The certificates download to the Downloads folder, and opening one shows the certificate for Chloe Lim.
 
-The agent's description sets out the approach: it uses an agent flow to get the PowerPoint template, feeds the inputs into a prompt action, saves the output file to SharePoint and returns the file path to the chat. Its instructions tell it to run the **Generate New Certificate** tool when a certificate of completion is requested.
-
-The tool takes three inputs (Course Name, Instructor Name and Student Name) and returns the file's full SharePoint path.
-
-### End-to-End Workflow
-
-**Single certificate**
-
-1. **Request:** The user asks in plain language, for example "Create a new certificate for Nellie Nam's successful completion of AB-730 Microsoft 365 for Business Users instructed by Dr. Julien Bashir."
-2. **Extract the details:** The agent picks out the student, course and instructor from the message and passes them to the flow.
-3. **Generate:** The flow fills in the template and saves the PowerPoint file to SharePoint. It completed in about 4 seconds in the demo.
-4. **Return the link:** The agent confirms the details and gives a "Download Certificate" link.
-5. **Result:** The downloaded file is a "Copilot Academy Certificate of Completion" showing the student's name, the course, the instructor and the completion date.
-
-**Batch of certificates**
-
-1. **Upload a list:** The user asks the agent to "Create a new certificate for the students" and attaches **Students.xlsx**.
-2. **Run for each student:** The agent reads the list and runs the flow once per student (5 runs in the demo, for Ethan Tan, Chloe Lim, Daniel Wong, Sophia Lee and Ryan Koh).
-3. **Summarize:** The agent returns a table with each student's name, course, instructor and a download link to their certificate.
-
-## 4. Solution Architecture & Technologies
+## Solution Architecture & Technologies
 
 | Component | Role |
 |---|---|
-| **Microsoft Copilot Studio** | Platform used to build, test and publish the agent, including its description, instructions and tools |
-| **Claude Sonnet 4.6** | The agent's model for understanding requests, extracting details and writing responses |
-| **Agent flow** ("Generate New Certificate") | Takes the course, instructor and student names, creates the certificate and returns its file path |
-| **PowerPoint template** | The certificate design (Copilot Academy branding, with placeholders for name, course, instructor and date) |
-| **SharePoint** | Stores the generated certificate files and provides the download links |
-| **Excel** (`Students.xlsx`) | Optional input listing the students for batch generation |
+| Microsoft Copilot Studio | Hosts the agent and its test chat |
+| Claude Sonnet 4.6 | Model used for reasoning and responding |
+| Agent flow: Generate New Certificate | Takes course, instructor and student name and returns the file path |
+| PowerPoint | Format of the generated certificate |
+| Excel (Students.xlsx) | Student list attached for the bulk request |
+| SharePoint | Location of the output file, based on the returned path and the agent description |
 
 ```mermaid
 flowchart LR
-    A[Chat request<br/>or Students.xlsx] --> B[Copilot Studio agent<br/>Claude Sonnet 4.6]
-    B -->|course, instructor, student| C[Generate New Certificate<br/>agent flow]
-    C --> D[PowerPoint template<br/>filled in]
-    D --> E[Saved to SharePoint]
-    E -->|file path| B
-    B --> F[Download link<br/>in the chat]
+    A[User request in chat] --> B[Copilot Studio agent]
+    B --> C[Generate New Certificate flow]
+    C --> D[PowerPoint certificate file]
+    D --> E[Download link in chat]
+    F[Students.xlsx] --> B
 ```
 
-The internal steps of the agent flow are not opened in the demonstration. The template, prompt action and save-to-SharePoint steps are described in the agent's description.
+The template itself and the internal steps of the flow are not opened in the video, so they are not described here.
 
-## 5. Controls & Validation
+## Controls & Validation
 
-* **Defined tool use:** The agent's instructions say exactly when to run the certificate tool, so requests are handled consistently
-* **Structured inputs:** The flow takes three named text inputs, so every certificate uses the same fields
-* **Confirmation of details:** The agent repeats the student, course and instructor in its reply, so the user can check them before sharing the file
-* **Consistent template:** Every certificate is generated from the same PowerPoint design
-* **Traceable output:** Each run returns a SharePoint file path, and the test pane shows every flow run with its inputs, outputs, status and duration
-* **Testing before release:** The agent is tested in Copilot Studio's "Test your agent" pane, and the page shows a publish date of 9 May 2026
+- The flow has defined inputs (course, instructor, student name), so each certificate is built from explicit values.
+- The flow panel shows a status for each run, such as Working and Completed, with run durations.
+- The agent summarizes the result and gives a download link for every certificate.
+- No approval step, error handling or audit trail is shown in the video.
 
-## 6. Business Value
+## Business Value
 
-* **Less manual work:** Certificates are created without opening or editing PowerPoint
-* **Faster batch processing:** A whole class's certificates come from one uploaded list
-* **Consistency:** Every certificate follows the same branded layout
-* **Fewer errors:** Names and course details come straight from the request or the list, not retyped
-* **Easy access:** Files are stored centrally in SharePoint, with direct download links
+- Replaces manual editing of a template with a chat request.
+- Handles one certificate or a whole class from a single Excel list.
+- Gives users the finished files straight away, with consistent wording and layout.
 
-## 7. Skills Demonstrated
+## Skills Demonstrated
 
-* Process analysis for document generation in training and learning teams
-* AI agent design in Microsoft Copilot Studio
-* Writing agent descriptions and instructions that control tool use
-* Building an agent flow with typed inputs and outputs
-* Document generation from a PowerPoint template
-* SharePoint integration for file storage and sharing
-* Batch processing from an uploaded Excel file
-* Testing agent and flow behavior with run details
+- Building and testing agents in Microsoft Copilot Studio.
+- Connecting an agent to a flow with typed inputs and outputs.
+- Document generation from structured data.
+- Handling file attachments for batch processing.
+- Designing a simple conversational experience for non-technical users.
 
-## 8. Future Enhancements
+## Future Enhancements
 
-The following are **potential future enhancements**, not existing functionality:
+These are potential future enhancements, not current functionality.
 
-* **Fix the tool name:** The flow is named "Generate New Cetificate", which should be corrected to "Certificate"
-* **Custom completion date:** Add the date as an input instead of always using the run date
-* **PDF output:** Save a PDF copy so certificates cannot be edited after they are issued
-* **Email delivery:** Send each certificate directly to the student
-* **Input checks:** Confirm missing or unclear details (for example, a missing instructor name) before generating
-* **Wider table layout:** The batch summary table wraps text into narrow columns in the chat, so a simpler list or adaptive card would be easier to read
-* **More templates:** Support other documents, such as reports or proposals, which the agent's description already mentions
-
----
+- Show or document the template and the flow steps, and validate the Excel columns before processing.
+- Add confirmation and error messages for missing or duplicate student rows.
+- Return one combined download or a zipped set for large classes.
+- Make the results table easier to read in a narrow chat pane, where names and headers wrap.
+- Add an approval step or logging of who generated which certificate.
 
 ## Final Summary
 
-The PowerPoint Generator Agent is a Copilot Studio AI agent, powered by Claude Sonnet 4.6, that turns a chat request into finished certificates of completion. An agent flow fills a branded PowerPoint template with the student, course and instructor details, saves the file to SharePoint and returns a download link. Users can create one certificate from a sentence, or a whole class from an Excel list, with no manual PowerPoint editing.
+PowerPoint Generator Agent removes the manual effort of preparing certificates. A user asks in chat, or attaches an Excel student list, and a Microsoft Copilot Studio agent running Claude Sonnet 4.6 calls a flow that creates a PowerPoint certificate for each student. The agent returns download links in the same conversation, giving training teams consistent certificates quickly and with far less repetitive work.
