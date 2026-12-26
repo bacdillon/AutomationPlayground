@@ -1854,8 +1854,8 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
             <!-- Two cards per row. With three or more projects, change lg:grid-cols-2 to lg:grid-cols-3 -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-7">
 
-                <!-- Bagger Digital Preservation. data-show-docs shows the "View project" link; remove it to hide the link -->
-                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="python" data-show-docs>
+                <!-- Bagger Digital Preservation. data-show-docs shows the "View docs" link (currently disabled on all cards); add it back to show the link -->
+                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="python">
                     <div>
                         <div class="video-wrapper mb-6">
                             <div class="thumb-art" aria-hidden="true">
@@ -1881,7 +1881,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                 </div>
 
                 <!-- Grocery List Categorizer -->
-                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="python ollama" data-show-docs>
+                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="python ollama">
                     <div>
                         <div class="video-wrapper mb-6">
                             <img src="https://raw.githubusercontent.com/bacdillon/Python/refs/heads/master/06_AI_and_LLMs/02_Ollama/Grocery%20List%20Categorizer/Grocery%20List%20Categorizer.png" alt="Diagram: an unsorted grocery list goes through a Llama 3.2 model and comes out sorted into categories">
@@ -2710,9 +2710,9 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                     docs.setAttribute('data-doc', '1');
                     docs.title = 'View docs on GitHub';
                     docs.innerHTML = isV2
-                        ? '<span class="card-link-label">View project <span aria-hidden="true" style="color:inherit">&rarr;</span></span>'
+                        ? '<span class="card-link-label">View docs <span aria-hidden="true" style="color:inherit">&rarr;</span></span>'
                         : '<i class="fab fa-github card-gh" aria-hidden="true"></i><span class="card-link-label">View docs</span>';
-                    if (isV2) docs.setAttribute('aria-label', 'View project on GitHub: ' + title);
+                    if (isV2) docs.setAttribute('aria-label', 'View docs on GitHub: ' + title);
                     leftGroup.appendChild(docs);
                 }
                 footer.appendChild(leftGroup);
