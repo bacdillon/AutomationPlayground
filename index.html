@@ -579,6 +579,42 @@ a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow
 .ru-item .ru-when{font-size:.75rem;color:var(--muted)!important;white-space:nowrap}
 .ru-item .ru-title{font-size:.95rem;font-weight:600;line-height:1.35;color:var(--ink)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ru-item .ru-date{margin-top:6px;font-size:.78rem;color:var(--muted)!important}
+/* ===== CARDS V2: tidy cards (add class "cards-v2" to any <section> to use it there) ===== */
+.section-intro{margin-top:1rem;max-width:40em;font-size:1rem;line-height:1.6;color:var(--muted)}
+.showcase-card.featured-card{flex-flow:row wrap;margin-bottom:28px;border:0;border-radius:14px;overflow:hidden;background:#fff;
+  transition:translate .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease,opacity .35s ease}
+.showcase-card.featured-card:hover{translate:0 -4px;box-shadow:0 20px 40px -18px rgba(60,80,170,.6)}
+.showcase-card.featured-card > .featured-text{flex:1 1 440px;min-width:0;padding:36px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:#101a33}
+.cards-v2 .showcase-card.featured-card h3{order:0;margin:0!important;font-size:1.75rem!important;font-weight:700!important;line-height:1.2!important;letter-spacing:-.015em;color:#fff!important;text-wrap:balance}
+.featured-card .featured-text p{max-width:31em;font-size:1rem;line-height:1.6;color:#c6cfe2}
+.featured-card a.featured-btn{display:inline-flex;align-items:center;min-height:46px;margin-top:6px;padding:0 20px;border-radius:10px;background:#fff;color:#101a33;font-size:.95rem;font-weight:600}
+.featured-card a.featured-btn:hover{background:var(--accent-soft)}
+.featured-card a.featured-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.featured-card .featured-art{position:relative;flex:1 1 320px;min-width:0;min-height:230px;background:#fff}
+.featured-card .featured-art img{position:absolute;inset:0;width:100%;height:100%;padding:16px;object-fit:contain}
+.showcase-card.featured-card{box-shadow:0 12px 32px -16px rgba(60,80,170,.35),inset 0 0 0 1px var(--line)}
+.cards-v2 .showcase-card .video-wrapper{background:var(--accent-soft)}
+.cards-v2 .thumb-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:26px}
+.cards-v2 .thumb-art svg{width:auto;height:52%}
+.cards-v2 .video-wrapper button.thumb-btn{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#101a33;color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:background .2s ease}
+.cards-v2 .video-wrapper button.thumb-btn i{font-size:.75rem;color:inherit}
+.cards-v2 .video-wrapper button.thumb-btn:hover{background:var(--accent-text)}
+.cards-v2 .video-wrapper button.thumb-btn:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
+.cards-v2 .video-wrapper button.thumb-zoom{position:absolute;inset:0;width:100%;cursor:zoom-in}
+.cards-v2 .thumb-zoom-icon{position:absolute;right:8px;top:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#101a33;color:#fff;transition:background .2s ease}
+.cards-v2 .thumb-zoom-icon i{font-size:.85rem;color:inherit}
+.cards-v2 .thumb-zoom:hover .thumb-zoom-icon{background:var(--accent-text)}
+.cards-v2 .video-wrapper button.thumb-zoom:focus-visible{outline:3px solid var(--accent-text);outline-offset:-3px}
+.cards-v2 .card-tags .tech-badge{background-color:#e6eaf6;color:var(--ink-soft)!important}
+.cards-v2 .showcase-card h3{font-size:1.2rem!important}
+.cards-v2 .showcase-card .card-desc{max-height:none;-webkit-mask-image:none;mask-image:none;font-size:.95rem!important}
+.cards-v2 .showcase-card:not(.expanded) .desc-more{display:none}
+.cards-v2 .showcase-card .card-link-label{font-size:.95rem}
+.cards-v2 .card-actions > span:empty{display:none}
+.cards-v2 .card-desc p{text-wrap:pretty}
+.cards-v2 .card-more{font-size:.875rem}
+@media(max-width:640px){.showcase-card.featured-card > .featured-text{padding:26px 22px}.cards-v2 .showcase-card.featured-card h3{font-size:1.45rem!important}}
+@media(prefers-reduced-motion:reduce){.showcase-card.featured-card{transition:none}.showcase-card.featured-card:hover{translate:none}}
 /* ===== NEW HERO ===== */
 #home.hero{position:relative;overflow:hidden;padding:72px 24px 72px;
   background:linear-gradient(180deg,#ffffff 0%,#ffffff 100%)}
@@ -1797,144 +1833,72 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
 
 
     <!-- Python Section -->
-    <section id="python" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900">
+    <section id="python" class="cards-v2 scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900">
         <div class="max-w-6xl mx-auto">
             <div class="section-header py-4 mb-8">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h2 class="text-3xl font-bold text-white">
-                            Python
-                        </h2>
-                        <div class="w-20 h-1 bg-white rounded mt-2"></div>
-                    </div>
-                </div>
+                <h2 class="text-3xl font-bold text-white">Python</h2>
+                <div class="w-20 h-1 bg-white rounded mt-2"></div>
+                <p class="section-intro">A learning collection, plus projects built with Streamlit and local AI models.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                
-                <!-- CARD 1 Python: From Fundamentals to Practical Projects-->
-                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="python">
-                    <div>
-                        <div class="video-wrapper mb-6">
-                          <img src="https://raw.githubusercontent.com/bacdillon/Python/refs/heads/master/Python.png" alt="Python: From Fundamentals to Practical Projects" class="w-full h-auto">
-                        </div>
-                        <h3 class="text-2xl font-bold mb-3 text-white">
-                            From Fundamentals to Practical Projects
-                        </h3>
-                        <div class="flex flex-wrap mb-4">
-                            <span class="tech-badge">Python Fundamentals</span>
-                            <span class="tech-badge">Python Automation</span>
-                            <span class="tech-badge">Data</span>
-                            <span class="tech-badge">Machine Learning</span>
-                            <span class="tech-badge">Streamlit</span>
-                            <span class="tech-badge">Projects</span>
-                        </div>
-                        
-                        <div class="text-white text-base leading-relaxed space-y-4">
-                            <p><b>Overview:</b> 
-                            A hands-on collection of Python covering programming fundamentals, automation, data analysis, machine learning, Streamlit applications, and practical projects. Start with the basics, build useful scripts, and gradually apply Python to real-world problems.                            </p>
-                            </p>
-                        <a href="https://github.com/bacdillon/Python/tree/master" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
-                            <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
-                        </a>
-
-                        </div>
-                    </div>
+            <!-- FEATURED: Python Playground (the id keeps links to the old title working) -->
+            <div id="from-fundamentals-to-practical-projects" class="showcase-card featured-card flex" data-category="python">
+                <div class="featured-text">
+                    <h3>Python Playground</h3>
+                    <p>I do not consider myself as a programmer. I create these little programs as experiments to play with Python, or to solve problems for myself.</p>
+                    <a class="featured-btn" href="https://github.com/bacdillon/Python/tree/master" target="_blank" rel="noopener noreferrer">Explore the collection</a>
                 </div>
+                <div class="featured-art"><img src="https://raw.githubusercontent.com/bacdillon/Python/refs/heads/master/Python.png" alt="Cartoon snake beside the Python logo"></div>
+            </div>
 
+            <!-- Two cards per row. With three or more projects, change lg:grid-cols-2 to lg:grid-cols-3 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-7">
 
-                <!-- CARD 2 Bagger Digital Preservation -->
-                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="python">
+                <!-- Bagger Digital Preservation. data-show-docs shows the "View project" link; remove it to hide the link -->
+                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="python" data-show-docs>
                     <div>
                         <div class="video-wrapper mb-6">
-                        <!-- <iframe src="https://player.vimeo.com/video/1218790327?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen" title="Book Analysis: Text Mining with Python & Regular Expressions"></iframe> -->
-                        <iframe src="https://player.vimeo.com/video/1247829040?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen" title="Book Analysis: Text Mining with Python & Regular Expressions"></iframe>
-    
-                    </div>
-                        <h3 class="text-2xl font-bold mb-3 text-white">
-                            Bagger Digital Preservation
-                        </h3>
+                            <div class="thumb-art" aria-hidden="true">
+                                <svg viewBox="0 0 150 104" fill="none" stroke="#1f2f73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h40l10 12h56v58H4z" fill="#fff"/><path d="M22 52h50M22 68h34"/><circle cx="112" cy="72" r="24" fill="#435be0"/><path d="M101 73l8 8 14-16" stroke="#fff"/></svg>
+                            </div>
+                            <img data-vimeo-cover="1247829040" alt="" hidden>
+                            <button type="button" class="thumb-btn" aria-label="Watch demo: Bagger Digital Preservation" onclick="openVideoModal('https://player.vimeo.com/video/1247829040?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479', 'Bagger Digital Preservation')"><i class="fas fa-play" aria-hidden="true"></i>Watch demo</button>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Bagger Digital Preservation</h3>
                         <div class="flex flex-wrap mb-4">
-                            <span class="tech-badge">Python</span>
-                            <span class="tech-badge">Streamlit</span>
-                            <span class="tech-badge">BagIT</span>
-                            <span class="tech-badge">SHA-256</span>
                             <span class="tech-badge">Digital Preservation</span>
-                         </div>
-                        
+                            <span class="tech-badge">Streamlit</span>
+                            <span class="tech-badge">BagIt</span>
+                            <span class="tech-badge">SHA-256</span>
+                        </div>
                         <div class="text-white text-base leading-relaxed space-y-4">
-                            <p><b>Overview:</b> 
-                            This project demonstrates how BagIt/Bagger packages, transfers, and validates digital files for preservation.
-
-                            The Rotterdam Deck Plans PDF is used as the sample payload. Users enter Bag Information, such as the bag name, transfer type, sender contact, and institution, then add the PDF.
-
-                            Bagger creates a BagIt package containing the file, metadata, and checksums. The bag can then be validated to confirm its structure and file integrity.                             </p>
-                        <a href="https://github.com/bacdillon/Python/blob/master/05_Streamlit/Bagger%20Digital%20Preservation/Readme.md" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
-                            <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
-                        </a>
-
+                            <p>Package, transfer and validate digital files for long-term preservation.</p>
+                            <p class="desc-more">The Rotterdam Deck Plans PDF is used as the sample payload. Users enter Bag Information, such as the bag name, transfer type, sender contact, and institution, then add the PDF.</p>
+                            <p class="desc-more">Bagger creates a BagIt package containing the file, metadata, and checksums. The bag can then be validated to confirm its structure and file integrity.</p>
+                            <a href="https://github.com/bacdillon/Python/blob/master/05_Streamlit/Bagger%20Digital%20Preservation/Readme.md" target="_blank" rel="noopener noreferrer">View Source &amp; Documentation</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- CARD 3 Book Analysis: Text Mining with Python & Regular Expressions -->
-                <!-- <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="python">
+                <!-- Grocery List Categorizer -->
+                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="python ollama" data-show-docs>
                     <div>
                         <div class="video-wrapper mb-6">
-                          <img src="https://raw.githubusercontent.com/bacdillon/Python/refs/heads/master/02_Python_Automation/Python%20Scripting/Book%20Analysis%20Text%20Mining%20with%20Python%20%26%20Regular%20Expressions/tts.jpg" alt="Python: From Fundamentals to Practical Projects" class="w-full h-auto">
-                        </div>
-                        <h3 class="text-2xl font-bold mb-3 text-white">
-                            Book Analysis: Text Mining with Python & Regular Expressions
-                        </h3>
-                        <div class="flex flex-wrap mb-4">
-                            <span class="tech-badge">Python</span>
-                            <span class="tech-badge">Regular expressions</span>
-                            <span class="tech-badge">Built-in Python string methods</span>
-                            <span class="tech-badge">Python dictionaries</span>
-                        </div>
-                        
-                        <div class="text-white text-base leading-relaxed space-y-4">
-                            <p><b>Overview:</b> 
-                                A Python based text analysis notebook that takes a long form. 
-                                20 chapters piece on Singaporean entrepreneur and philanthropist Tan Tock Seng.
-                                This is to extracts structural and content insights from it programmatically 
-                                using regular expressions and basic text processing, the notebook counts chapters, 
-                                finds every sentence that mentions specific topics, and identifies the most frequently used words in the text, turning an unstructured document into measurable, explorable data.
-                            </p>
-                        <a href="https://github.com/bacdillon/Python/tree/master/02_Python_Automation/Python%20Scripting/Book%20Analysis%20Text%20Mining%20with%20Python%20%26%20Regular%20Expressions" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
-                            <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
-                        </a>
-
-                        </div>
-                    </div>
-                </div> -->
-
-                <!-- CARD 4: Grocery List Categorizer-->
-                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="python ollama">
-                    <div>
-                        <div class="video-wrapper mb-6">
-                          <img src="https://raw.githubusercontent.com/bacdillon/Python/refs/heads/master/06_AI_and_LLMs/02_Ollama/Grocery%20List%20Categorizer/Grocery%20List%20Categorizer.png" alt="Grocery List Categorizer" class="w-full h-auto">
+                            <img src="https://raw.githubusercontent.com/bacdillon/Python/refs/heads/master/06_AI_and_LLMs/02_Ollama/Grocery%20List%20Categorizer/Grocery%20List%20Categorizer.png" alt="Diagram: an unsorted grocery list goes through a Llama 3.2 model and comes out sorted into categories">
+                            <button type="button" class="thumb-zoom" title="Enlarge diagram" aria-label="Enlarge diagram: Grocery List Categorizer" onclick="openImageModal('https://raw.githubusercontent.com/bacdillon/Python/refs/heads/master/06_AI_and_LLMs/02_Ollama/Grocery%20List%20Categorizer/Grocery%20List%20Categorizer.png', 'Grocery List Categorizer')"><span class="thumb-zoom-icon"><i class="fas fa-expand-alt" aria-hidden="true"></i></span></button>
                         </div>
                         <h3 class="text-2xl font-bold mb-3 text-white">Grocery List Categorizer</h3>
                         <div class="flex flex-wrap mb-4">
-                            <span class="tech-badge">Python</span>
-                            <span class="tech-badge">Ollama Platform</span>
-                            <span class="tech-badge">Llama 3.2 - open source model used to perform the categorization</span>
-                            <span class="tech-badge">Ollama Python library</span>                        
+                            <span class="tech-badge">Local LLM</span>
+                            <span class="tech-badge">Ollama</span>
+                            <span class="tech-badge">Llama 3.2</span>
+                            <span class="tech-badge">Ollama Python library</span>
                         </div>
-                        
                         <div class="text-white text-base leading-relaxed space-y-4">
-                            <p><b>Overview:</b> 
-                            This simple project building LLM Applications with Ollama Models, that takes a plain, unsorted list of grocery items and uses a locally running model to organize them. Grouping items into sensible categories (Produce, Dairy, Meat, Bakery, Beverages, and so on) and sorting each category alphabetically. 
-                            <br>
-                            It reads a plain text file of items, sends them to the model with instructions, and saves into organized result to a new file. The purpose is to build a simple, local LLM application, from reading input, through prompting a model, to producing usable output.    
-                            </p>
-       
-                        <a href="https://github.com/bacdillon/Python/blob/master/06_AI_and_LLMs/02_Ollama/Grocery%20List%20Categorizer/README.md" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
-                            <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
-                        </a>
-
-
+                            <p>Turns a messy grocery list into neat categories using a local Llama 3.2 model.</p>
+                            <p class="desc-more">It reads a plain text file of items and sends them to the model with instructions. The model groups them into sensible categories (Produce, Dairy, Meat, Bakery, Beverages, and so on), sorts each category alphabetically, and the organized result is saved to a new file.</p>
+                            <p class="desc-more">The purpose is to build a simple, local LLM application, from reading input, through prompting a model, to producing usable output.</p>
+                            <a href="https://github.com/bacdillon/Python/blob/master/06_AI_and_LLMs/02_Ollama/Grocery%20List%20Categorizer/README.md" target="_blank" rel="noopener noreferrer">View Source &amp; Documentation</a>
                         </div>
                     </div>
                 </div>
@@ -2694,6 +2658,10 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                     card.id = cardId;
                 }
 
+                // The featured banner has its own layout: no pills, footer or "Read more"
+                if (card.classList.contains('featured-card')) return;
+                const isV2 = !!card.closest('.cards-v2');
+
                 // Pastel pills: show the first few, keep the rest behind "+N"
                 const tagsBox = card.querySelector('.flex.flex-wrap');
                 let hiddenTags = 0;
@@ -2710,7 +2678,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                         more.className = 'tech-badge pill-more';
                         more.textContent = '+' + hiddenTags;
                         more.title = badges.slice(MAX_PILLS).map(b => b.textContent.trim()).join(', ');
-                        more.addEventListener('click', () => card.classList.add('expanded'));
+                        more.addEventListener('click', () => card.querySelector('.card-more').click()); // keeps the Read more label in step
                         tagsBox.appendChild(more);
                     }
                 }
@@ -2741,7 +2709,10 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                     docs.rel = 'noopener noreferrer';
                     docs.setAttribute('data-doc', '1');
                     docs.title = 'View docs on GitHub';
-                    docs.innerHTML = '<i class="fab fa-github card-gh" aria-hidden="true"></i><span class="card-link-label">View docs</span>';
+                    docs.innerHTML = isV2
+                        ? '<span class="card-link-label">View project <span aria-hidden="true" style="color:inherit">&rarr;</span></span>'
+                        : '<i class="fab fa-github card-gh" aria-hidden="true"></i><span class="card-link-label">View docs</span>';
+                    if (isV2) docs.setAttribute('aria-label', 'View project on GitHub: ' + title);
                     leftGroup.appendChild(docs);
                 }
                 footer.appendChild(leftGroup);
@@ -2903,8 +2874,23 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
             });
         }
 
+        // Show a Vimeo video's own cover picture: <img data-vimeo-cover="VIDEO_ID" alt="" hidden>
+        function loadVimeoCovers() {
+            document.querySelectorAll('img[data-vimeo-cover]').forEach(img => {
+                fetch('https://vimeo.com/api/oembed.json?width=1280&url=' + encodeURIComponent('https://vimeo.com/' + img.dataset.vimeoCover))
+                    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+                    .then(data => {
+                        if (!data.thumbnail_url) return;
+                        img.onload = () => { img.hidden = false; };
+                        img.src = data.thumbnail_url;
+                    })
+                    .catch(() => { /* keep the icon underneath */ });
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             enhanceCards();
+            loadVimeoCovers();
             // buildCarousels();   // carousel turned off: cards show in a normal grid. Remove the // to turn it back on.
             fitVideoFrames();
         });
@@ -3090,7 +3076,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
 
             // Update section visibility
             setTimeout(() => {
-                const sections = ['uipath', 'power-platform', 'copilot-studio'];
+                const sections = ['uipath', 'power-platform', 'copilot-studio', 'python', 'machine-learning'];
                 sections.forEach(secId => {
                     const secEl = document.getElementById(secId);
                     if (!secEl) return;
