@@ -667,6 +667,7 @@ a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow
             <!-- Desktop Menu Options -->
             <div class="hidden lg:flex items-center space-x-5 xl:space-x-8 text-sm font-medium whitespace-nowrap">
                 <button onclick="goHome(event)" id="nav-home" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Home</button>
+                <button onclick="scrollToSection('new-projects')" id="nav-new-projects" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none" hidden>New</button>
                 <button onclick="scrollToSection('recent-updates')" id="nav-recent-updates" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none" hidden>Updated</button>
                 <button onclick="scrollToSection('uipath')" id="nav-uipath" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">UiPath</button>
                 <button onclick="scrollToSection('power-platform')" id="nav-power-platform" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Power Platform</button>
@@ -692,6 +693,7 @@ a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow
         <!-- Mobile Drawer Menu -->
         <div id="mobile-menu" class="hidden lg:hidden bg-zinc-950 border-b border-zinc-900 px-6 py-4 space-y-3">
             <button onclick="goHome(event)" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Home</button>
+            <button onclick="handleMobileNav('new-projects')" id="mobile-nav-new-projects" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none" hidden>New</button>
             <button onclick="handleMobileNav('recent-updates')" id="mobile-nav-recent-updates" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none" hidden>Updated</button>
             <button onclick="handleMobileNav('uipath')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">UiPath</button>
             <button onclick="handleMobileNav('power-platform')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Power Platform</button>
@@ -807,6 +809,18 @@ a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow
         <button onclick="resetAllFilters()" class="px-5 py-2.5 bg-white text-black hover:bg-zinc-200 text-xs font-bold rounded-lg uppercase tracking-wider transition cursor-pointer">
             Reset Filters
         </button>
+    </div>
+
+    <!-- New projects: lists cards that have data-added="YYYY-MM-DD" within the last NEW_DAYS days (hidden when none) -->
+    <div id="new-projects" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900" hidden>
+        <div class="max-w-6xl mx-auto">
+            <div class="section-header py-4 mb-8">
+                <h2 class="text-3xl font-bold text-white">New</h2>
+                <div class="w-20 h-1 bg-white rounded mt-2"></div>
+                <p class="text-zinc-400 text-sm mt-4">Recently added projects, jump to its card.</p>
+            </div>
+            <div class="ru-list" id="new-list"></div>
+        </div>
     </div>
 
     <!-- UiPath Section -->
@@ -1123,10 +1137,9 @@ A production-grade, end-to-end invoice processing automation built on UiPath's R
 
 
         <!-- CARD 0: Procurement Strategy Approval -->
-                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="power-platform sharepoint power-automate microsoft-365 outlook">
+                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-added="2026-12-26" data-category="power-platform sharepoint power-automate microsoft-365 outlook">
                     <div>
                         <div class="video-wrapper mb-6">
-                            <!-- TODO: replace VIMEO_ID_TODO with the Vimeo ID of Procurement_Strategy_Approval_Demo.mp4 -->
                             <iframe src="https://player.vimeo.com/video/1258005949?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen" title="Procurement Strategy Approval"></iframe>
                         </div>
                         <h3 class="text-2xl font-bold mb-3 text-white">Procurement Strategy Approval</h3>
@@ -3385,6 +3398,45 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
     function start() { loadItems().then(render).catch(function () { /* stay hidden */ }); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); });
     else setTimeout(start, 0);
+})();
+</script>
+<script>
+/* New projects: reads data-added="YYYY-MM-DD" from each card; lists those added within NEW_DAYS days, newest first. To add a project: put data-added on its card. */
+(function () {
+    const NEW_DAYS = 30;
+    function build() {
+        const box = document.getElementById('new-projects'), list = document.getElementById('new-list');
+        if (!box || !list) return;
+        const now = Date.now();
+        const items = Array.from(document.querySelectorAll('.showcase-card[data-added]')).map(card => {
+            const added = new Date(card.getAttribute('data-added') + 'T00:00:00');
+            return { card, added, age: (now - added.getTime()) / 86400000 };
+        }).filter(i => !isNaN(i.added) && i.age >= 0 && i.age <= NEW_DAYS).sort((a, b) => b.added - a.added);
+        if (!items.length) return;
+        const section = card => {
+            const s = card.closest('section'); const h = s && s.querySelector('h2');
+            const t = h ? h.textContent.trim() : 'Project';
+            return t.replace(/\s*\(.*$/, '');
+        };
+        const esc = t => { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+        const ago = days => days < 1 ? 'Today' : days < 2 ? 'Yesterday' : Math.floor(days) + ' days ago';
+        list.innerHTML = items.map(i => {
+            const h3 = i.card.querySelector('h3');
+            return '<a class="ru-item" href="#' + encodeURIComponent(i.card.id) + '" data-card="' + esc(i.card.id) + '">' +
+                '<div class="ru-top"><span class="ru-tag">' + esc(section(i.card)) + '</span><span class="ru-when">' + ago(i.age) + '</span></div>' +
+                '<div class="ru-title">' + esc(h3 ? h3.textContent.trim() : 'Project') + '</div>' +
+                '<div class="ru-date">Added ' + i.added.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + '</div></a>';
+        }).join('');
+        list.querySelectorAll('a[data-card]').forEach(a => a.addEventListener('click', e => {
+            e.preventDefault();
+            history.replaceState(null, '', '#' + encodeURIComponent(a.dataset.card));
+            if (typeof openFromHash === 'function') openFromHash();
+        }));
+        box.hidden = false;
+        ['nav-new-projects', 'mobile-nav-new-projects'].forEach(id => { const b = document.getElementById(id); if (b) b.hidden = false; });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(build, 0));
+    else setTimeout(build, 0);
 })();
 </script>
 </body>
