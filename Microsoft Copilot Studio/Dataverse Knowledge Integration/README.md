@@ -1,29 +1,31 @@
-# Dataverse Knowledge Agent
+# Holland America Deck Plans Agent
 
 ## Project Overview
 
-A Microsoft Copilot Studio agent named **Dataverse Knowledge** that answers business questions in plain language, using Microsoft **Dataverse** tables as its knowledge source. It reads the **Account** and **Contact** tables and replies with a short answer and a reference to the table it used. The agent runs on the **GPT-4.1 (Default)** model.
+A Microsoft Copilot Studio agent named **Holland America Deck Plans** that answers cruise guests' questions about ship deck layouts in plain language. It looks up cabins, venues and routes from official deck plan sources, and shows a reference for each answer. The agent runs on the **GPT-4.1 (Default)** model.
 
-The demo is aimed at business users who want quick answers about customers without searching tables or building reports. It follows one test conversation in Copilot Studio's "Test your agent" panel, using Dataverse sample data.
+The demo is aimed at guests planning a cruise or finding their way around a ship. It follows one test conversation about the Rotterdam in Copilot Studio's "Test your agent" panel.
+
+**Watch the demo:** [Holland America Deck Plans Agent video](Holland_America_Deck_Plans_Agent_Demo.mp4) (male voice-over, with captions and transcript)
 
 ## Business Problem & Objectives
 
-Customer details such as the largest account, its address and its primary contact sit in Dataverse tables, and finding them normally means opening the tables or asking someone who knows the data. The demo does not describe the previous process, so this is the likely pain point it addresses.
+Deck plans show where cabins, restaurants, lounges, pools and entertainment venues are, but reading them takes time, and each ship has its own design. The agent's description says the plans help guests choose staterooms, find amenities and navigate the ship, which is the pain point the demo addresses.
 
 Objectives shown in the build:
-- Let users ask questions about accounts and contacts in everyday language.
-- Answer from structured Dataverse records, and show which table the answer came from.
-- Keep context, so follow-up questions work without repeating the account name.
+- Answer deck layout questions for Holland America ships in everyday language.
+- Explain cabin types and where they are, and help guests choose staterooms by preference.
+- Describe public spaces such as pools, restaurants, theaters and lounges by deck.
+- Differentiate between ship classes.
 
 ## Solution
 
-1. The agent is created in Copilot Studio with the name Dataverse Knowledge and a description saying it uses the Dataverse Account and Contact tables as a knowledge source for business-related queries.
-2. The model is set to GPT-4.1 (Default).
-3. Five instructions guide the agent: use the Account and Contact tables as the primary knowledge source, retrieve accurate data from indexed table records, keep context across multiple questions, use column descriptions, synonyms and glossary definitions to understand business terminology, and give clear, concise, data-driven answers.
-4. In the test panel the user asks **"who is our largest account?"**. The agent searches its knowledge sources and answers **Fourth Coffee (sample)**, with a base annual revenue of $100,000.00, and cites the Account table.
-5. **"What is their address?"** returns 5009 Orange Street, Renton, TX 20175, U.S., so the agent kept the context of the account.
-6. **"Who is the primary contact for that account?"** returns **Yvonne McKay (sample)**, with an email address, business phone 555-0100 and job title Purchasing Manager.
-7. **"What is her job title?"** returns Purchasing Manager, and a closing "okay, got it" receives a polite reply.
+1. The agent is set up in Copilot Studio with a description of Holland America Line's deck plans and the GPT-4.1 (Default) model.
+2. Its instructions tell it to answer deck layout questions, explain cabin types and locations (for example Oceanview, Verandah, Suites), guide guests to ideal staterooms by preference, provide details about public spaces by deck, differentiate between ship classes, and offer general cruise tips (the last lines were partly cut off in the recording).
+3. In the test panel the user asks **"which deck is the casino on the Rotterdam?"**. The agent answers "Based on official sources": the casino is on the **Promenade Deck (Deck 3)**, with a gaming lounge, and it lists other venues on that deck, with a reference.
+4. **"How do I get to the sport court from there?"** is answered with step by step directions: the sport court is on the **Sun Deck (Deck 12)**, so guests take the elevator or stairs up and follow the signs, with tips about the elevators and stairs. The agent kept the casino as the starting point.
+5. **"What is the closest bar to the Sea View Pool?"** is answered at the end of the demo: the **Sea View Bar**, next to the pool on the **Lido Deck (Deck 9)**, with two references.
+6. **"Is room VC6154 a handicap accessible room?"** returns that VC6154 is a Category VC Verandah Stateroom on the **Mozart Deck**, that it is **not** a handicap accessible room, and that accessible staterooms are listed in the deck plan legend. Two references are cited.
 
 ## Solution Architecture & Technologies
 
@@ -31,53 +33,53 @@ Objectives shown in the build:
 |---|---|
 | Microsoft Copilot Studio | Builds, configures and tests the agent |
 | GPT-4.1 (Default) model | Reasons over the question and writes the answer |
-| Microsoft Dataverse (Account and Contact tables) | Knowledge source holding the business records |
-| Knowledge retrieval | Searches indexed table records and returns a table reference with each answer |
+| Official deck plan sources (knowledge) | Provide deck, venue and cabin information, shown as references such as "Rotterdam Cabin VC6154" and "Sea View Bar" |
 | Test your agent panel | Runs the demo conversation |
 
 ```mermaid
 flowchart LR
-    A[User question] --> B[Copilot Studio agent]
+    A[Guest question] --> B[Copilot Studio agent]
     B --> C[Search knowledge sources]
-    C --> D[(Dataverse Account and Contact tables)]
-    D --> E[Answer with table reference]
+    C --> D[(Official deck plan sources)]
+    D --> E[Answer with references]
     E --> A
 ```
 
-The opening graphic shows Dataverse at the centre of the Microsoft Power Platform, linked to Power Apps, Power BI, Power Automate and Copilot Studio. The demo does not show how the tables were added as knowledge, so that setup is not described here.
+The demo does not show how the knowledge sources were added or whether they are websites or files, so that setup is not described here.
 
 ## Controls & Validation
 
-- **Grounded answers:** each answer shows a reference to the Account table.
-- **Defined scope:** the instructions limit the agent to the Account and Contact tables as its primary source.
-- **Context handling:** follow-up questions are resolved using the earlier conversation.
-- The demo shows only successful questions, so behaviour for unknown accounts, ambiguous questions or restricted data is not shown. Dataverse security roles and data permissions were not demonstrated.
-- The agent was tested in the test panel only, and publishing and channels were not shown.
+- **Sourced answers:** answers are labelled "Based on official sources" and carry references.
+- **Defined scope:** the instructions limit the agent to Holland America deck layout questions.
+- **Context handling:** the follow-up about the sport court relied on the earlier casino answer.
+- **Honest negative answer:** the agent said room VC6154 is not accessible rather than guessing.
+- Only a few questions were tested, so behaviour for unknown ships, rooms or out-of-scope questions is not shown, and the agent was tested in the test panel only.
 
 ## Business Value
 
-- Business users get answers about accounts and contacts without opening tables.
-- Follow-up questions feel natural, because the agent keeps context.
-- Answers show where the data came from, which helps users trust and check them.
-- Reusing existing Dataverse data avoids building a separate knowledge base for these questions.
+- Guests get quick answers about venues, routes and cabins without reading deck plans.
+- Follow-up questions work naturally, because the agent keeps context.
+- References let guests check each answer against the source.
+- One agent can cover many ships and cabin questions without extra staff time, though only the Rotterdam was shown.
 
 ## Skills Demonstrated
 
 - Copilot Studio agent design: description, model choice and instructions
-- Using Dataverse tables as a knowledge source
-- Writing instructions for grounded, context-aware answers
-- Testing an agent with realistic multi-turn conversations
-- Microsoft Power Platform knowledge
+- Grounding an agent in knowledge sources
+- Writing instructions for a focused, domain-specific assistant
+- Testing with realistic multi-turn conversations
+- Designing guest-facing conversational experiences
 
 ## Future Enhancements
 
 These are potential ideas, not features of the current build:
-- Add more Dataverse tables, such as opportunities and cases.
-- Test and document how the agent handles unknown or ambiguous questions.
-- Review Dataverse security roles so each user only sees permitted records.
-- Publish the agent to Teams so business users can use it.
-- Add an evaluation test set to track answer accuracy over time.
+- Test more ships and ship classes, and unknown rooms or ambiguous questions.
+- Add a clear fallback message when the knowledge sources do not have an answer.
+- Return a link to the deck plan itself, or a picture of the deck.
+- Add an accessibility helper that lists accessible staterooms on request, as the agent offered.
+- Publish the agent to a guest-facing channel.
+- Keep the replies shorter, because some answers were long for a chat window.
 
 ## Final Summary
 
-Dataverse Knowledge is a Copilot Studio agent that lets business users ask plain-language questions about customers. It reads the Dataverse Account and Contact tables, answers with a table reference, and remembers context across follow-ups, such as the largest account, its address and its primary contact. It shows how existing Dataverse data can become a simple conversational assistant.
+Holland America Deck Plans is a Copilot Studio agent that helps cruise guests understand ship layouts through simple questions. It answers from official deck plan sources, remembers context across follow-ups, and cites references, such as the Rotterdam's casino deck, directions to the sport court and whether a stateroom is accessible. It shows how a deck plan can become a friendly guest assistant.
