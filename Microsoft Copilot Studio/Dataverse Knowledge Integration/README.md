@@ -6,8 +6,6 @@ A Microsoft Copilot Studio agent named **Holland America Deck Plans** that answe
 
 The demo is aimed at guests planning a cruise or finding their way around a ship. It follows one test conversation about the Rotterdam in Copilot Studio's "Test your agent" panel.
 
-**Watch the demo:** [Holland America Deck Plans Agent video](Holland_America_Deck_Plans_Agent_Demo.mp4) (male voice-over, with captions and transcript)
-
 ## Business Problem & Objectives
 
 Deck plans show where cabins, restaurants, lounges, pools and entertainment venues are, but reading them takes time, and each ship has its own design. The agent's description says the plans help guests choose staterooms, find amenities and navigate the ship, which is the pain point the demo addresses.
