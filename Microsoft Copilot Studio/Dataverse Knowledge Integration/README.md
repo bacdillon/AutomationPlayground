@@ -6,8 +6,6 @@ A Microsoft Copilot Studio agent named **Dataverse Knowledge** that answers busi
 
 The demo is aimed at business users who want quick answers about customers without searching tables or building reports. It follows one test conversation in Copilot Studio's "Test your agent" panel, using Dataverse sample data.
 
-**Watch the demo:** [Dataverse Knowledge Agent video](Dataverse_Knowledge_Agent_Demo.mp4) (male voice-over, with captions and transcript)
-
 ## Business Problem & Objectives
 
 Customer details such as the largest account, its address and its primary contact sit in Dataverse tables, and finding them normally means opening the tables or asking someone who knows the data. The demo does not describe the previous process, so this is the likely pain point it addresses.
