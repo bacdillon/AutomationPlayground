@@ -1,0 +1,6 @@
+RequesterEmail,LoanAmount,LoanTerm,YearlyIncome,Age,Status,LoanID,Rate,Reason
+applicant01@example.com,10000,3,45000,34,Approved,DEMO-0001,5.0%,
+applicant02@example.com,25000,5,60000,41,Not Approved,,,
+applicant03@example.com,5000,1,28000,22,Exception,,,Example reason
+applicant04@example.com,80000,10,52000,38,,,,
+applicant05@example.com,15000,3,33000,29,,,,

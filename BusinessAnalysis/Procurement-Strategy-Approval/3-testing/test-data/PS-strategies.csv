@@ -1,0 +1,8 @@
+ID,Title,Author,Manager,Finance,Board,DocumentLink,StartingStage,Scenario
+PS-01,Office Cleaning Services,Test Author,Test Manager,Test Finance,Test Board,https://example.sharepoint.com/strategies/PS-01.docx,Draft,Approved at every stage
+PS-02,Laptop Refresh,Test Author,Test Manager,Test Finance,Test Board,,Draft,Document link missing
+PS-03,Courier Services,Test Author,Test Manager,Test Finance,Test Board,https://example.sharepoint.com/strategies/PS-03.docx,Draft,Rejected by the manager
+PS-04,Meeting Room Screens,Test Author,Test Manager,Test Finance,Test Board,https://example.sharepoint.com/strategies/PS-04.docx,Draft,Rejected by finance
+PS-05,Travel Booking,Test Author,Test Manager,Test Finance,Test Board,https://example.sharepoint.com/strategies/PS-05.docx,Draft,Rejected by the board
+PS-06,Catering Services,Test Author,Test Manager,Test Finance,Test Board,https://example.sharepoint.com/strategies/PS-06.docx,On Hold,Unexpected stage
+PS-07,Print Services,Test Manager,Test Manager,Test Finance,Test Board,https://example.sharepoint.com/strategies/PS-07.docx,Draft,Author is also the manager

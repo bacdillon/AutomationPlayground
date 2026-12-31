@@ -652,6 +652,7 @@ a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow
   #home .hero-art{padding:5px;border-radius:12px}
   #home .hero-art img{border-radius:8px}
 }
+#new-projects,#recent-updates{display:none!important}
     </style>
 </head>
 <body class="bg-black text-white antialiased selection:bg-white selection:text-black">
@@ -667,13 +668,14 @@ a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow
             <!-- Desktop Menu Options -->
             <div class="hidden lg:flex items-center space-x-5 xl:space-x-8 text-sm font-medium whitespace-nowrap">
                 <button onclick="goHome(event)" id="nav-home" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Home</button>
-                <button onclick="scrollToSection('new-projects')" id="nav-new-projects" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none" hidden>New</button>
-                <button onclick="scrollToSection('recent-updates')" id="nav-recent-updates" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none" hidden>Updated</button>
+                <!-- menu entry disabled: <button onclick="scrollToSection('new-projects')" id="nav-new-projects" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none" hidden>New</button> -->
+                <!-- menu entry disabled: <button onclick="scrollToSection('recent-updates')" id="nav-recent-updates" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none" hidden>Updated</button> -->
                 <button onclick="scrollToSection('uipath')" id="nav-uipath" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">UiPath</button>
                 <button onclick="scrollToSection('power-platform')" id="nav-power-platform" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Power Platform</button>
                 <button onclick="scrollToSection('copilot-studio')" id="nav-copilot-studio" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Copilot Studio</button>
                 <button onclick="scrollToSection('python')" id="nav-python" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Python</button>
                 <!-- <button onclick="scrollToSection('bpm')" id="nav-bpm" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">BPM</button> -->
+                <button onclick="scrollToSection('business-analysis')" id="nav-business-analysis" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Business Analysis</button>
                 <button onclick="scrollToSection('insights')" id="nav-insights" class="nav-link text-zinc-400 hover:text-white transition py-1 focus:outline-none">Insights</button>
                 <!-- GitHub icon removed
                 <div class="flex items-center space-x-4 border-l border-zinc-800 pl-8">
@@ -693,13 +695,14 @@ a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow
         <!-- Mobile Drawer Menu -->
         <div id="mobile-menu" class="hidden lg:hidden bg-zinc-950 border-b border-zinc-900 px-6 py-4 space-y-3">
             <button onclick="goHome(event)" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Home</button>
-            <button onclick="handleMobileNav('new-projects')" id="mobile-nav-new-projects" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none" hidden>New</button>
-            <button onclick="handleMobileNav('recent-updates')" id="mobile-nav-recent-updates" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none" hidden>Updated</button>
+            <!-- menu entry disabled: <button onclick="handleMobileNav('new-projects')" id="mobile-nav-new-projects" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none" hidden>New</button> -->
+            <!-- menu entry disabled: <button onclick="handleMobileNav('recent-updates')" id="mobile-nav-recent-updates" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none" hidden>Updated</button> -->
             <button onclick="handleMobileNav('uipath')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">UiPath</button>
             <button onclick="handleMobileNav('power-platform')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Power Platform</button>
             <button onclick="handleMobileNav('copilot-studio')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Copilot Studio</button>
             <button onclick="handleMobileNav('python')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Python</button>
             <!-- <button onclick="handleMobileNav('bpm')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">BPM</button> -->
+            <button onclick="handleMobileNav('business-analysis')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Business Analysis</button>
             <button onclick="handleMobileNav('insights')" class="block w-full text-left text-zinc-200 hover:text-white transition py-2 font-medium focus:outline-none">Insights</button>
             <div class="pt-4 border-t border-zinc-900 flex items-center justify-between">
                 <a href="https://github.com/bacdillon" target="_blank" rel="noopener noreferrer" class="social-link text-sm text-zinc-300 hover:text-white flex items-center gap-2" title="GitHub">
@@ -811,18 +814,6 @@ a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow
         </button>
     </div>
 
-    <!-- New projects: lists cards that have data-added="YYYY-MM-DD" within the last NEW_DAYS days (hidden when none) -->
-    <div id="new-projects" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900" hidden>
-        <div class="max-w-6xl mx-auto">
-            <div class="section-header py-4 mb-8">
-                <h2 class="text-3xl font-bold text-white">New</h2>
-                <div class="w-20 h-1 bg-white rounded mt-2"></div>
-                <p class="text-zinc-400 text-sm mt-4">Recently added projects, jump to its card.</p>
-            </div>
-            <div class="ru-list" id="new-list"></div>
-        </div>
-    </div>
-
     <!-- UiPath Section -->
     <section id="uipath" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900">
         <div class="max-w-6xl mx-auto">
@@ -830,7 +821,7 @@ a.ru-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow
                 <div class="flex items-center justify-between">
                     <div>
                         <h2 class="text-3xl font-bold text-white">
-                            UiPath (Agentic & Enterprise Automation)
+                            UiPath
                         </h2>
                         <div class="w-20 h-1 bg-white rounded mt-2"></div>
                     </div>
@@ -1126,7 +1117,7 @@ A production-grade, end-to-end invoice processing automation built on UiPath's R
                 <div class="flex items-center justify-between">
                     <div>
                         <h2 class="text-3xl font-bold text-white">
-                            Microsoft Power Platform (Business Applications, Automation & Analytics)
+                            Microsoft Power Platform
                         </h2>
                         <div class="w-20 h-1 bg-white rounded mt-2"></div>
                     </div>
@@ -1654,7 +1645,7 @@ This project automates the first stage of onboarding a new hire. Details about t
                 <div class="flex items-center justify-between">
                     <div>
                         <h2 class="text-3xl font-bold text-white">
-                            Microsoft Copilot Studio (AI Agents & Enterprise Copilots)
+                            Microsoft Copilot Studio
                         </h2>
                         <div class="w-20 h-1 bg-white rounded mt-2"></div>
                     </div>
@@ -2164,7 +2155,6 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                 </div>
             </div>
 
-            <!-- Insights lock (browser-side gate; see INSIGHTS_CREDENTIAL_HASH in the script) -->
             <div id="insights-lock" hidden class="glass-card rounded-2xl p-8 max-w-md mx-auto text-center">
                 <div class="ins-lock-icon"><i class="fas fa-lock"></i></div>
                 <h3 class="text-lg font-bold text-white mb-1">Insights are locked</h3>
@@ -2217,6 +2207,229 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
             <div class="ru-list" id="ru-list"></div>
         </div>
     </div>
+
+    <!-- New projects: lists cards that have data-added="YYYY-MM-DD" within the last NEW_DAYS days (hidden when none) -->
+    <div id="new-projects" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900" hidden>
+        <div class="max-w-6xl mx-auto">
+            <div class="section-header py-4 mb-8">
+                <h2 class="text-3xl font-bold text-white">New</h2>
+                <div class="w-20 h-1 bg-white rounded mt-2"></div>
+                <p class="text-zinc-400 text-sm mt-4">Recently added projects, jump to its card.</p>
+            </div>
+            <div class="ru-list" id="new-list"></div>
+        </div>
+    </div>
+
+    <!-- Business Analysis Section -->
+    <section id="business-analysis" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-header py-4 mb-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white">
+                            Business Analysis & Testing
+                        </h2>
+                        <div class="w-20 h-1 bg-white rounded mt-2"></div>
+                        <p class="text-zinc-400 text-sm mt-4">Requirements, process maps and tests.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                <!-- CARD 1: Loan Application Processing: Requirements and Test Pack -->
+                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-added="2026-12-30" data-category="business-analysis">
+                    <div>
+                        <div class="video-wrapper mb-6 border border-zinc-800 cursor-pointer group" onclick="openImageModal('BusinessAnalysis/Loan-Application-Processing/1-process-maps/loan-to-be.png', 'Loan Application Processing: proposed process (BPMN)')">
+                            <img src="BusinessAnalysis/Loan-Application-Processing/1-process-maps/loan-to-be.png" alt="BPMN map of the proposed loan process, where a robot checks, submits and records each application and a Loan Officer resolves exceptions" style="object-fit:contain;background:#fff" class="group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-xs font-semibold uppercase tracking-wider text-white">
+                                <i class="fas fa-expand-alt mr-2"></i> Click to Zoom Diagram
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Loan Process: Requirements and Test Pack</h3>
+                        <div class="flex flex-wrap mb-4">
+                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/BusinessAnalysis/Loan-Application-Processing/2-requirements/Loan-Application-Requirements.pdf" target="_blank" rel="noopener noreferrer" title="Open the requirements document (PDF)">Requirements</a>
+                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/BusinessAnalysis/Loan-Application-Processing/3-testing/Loan-Application-Test-Pack.xlsx" target="_blank" rel="noopener noreferrer" title="Open the test workbook (Excel)">Test Pack</a>
+                        </div>
+                        <div class="text-white text-base leading-relaxed space-y-4">
+                            <p><b>Overview:</b>
+                            A business analysis pack for a bank's loan application process. It maps the current and proposed process, then defines 5 business rules, 7 user stories and 20 requirements, each linked to at least one of 32 test cases.
+                            <br><br>
+                            Reviewing the original documents turned up eight problems, including a retry rule that could submit the same loan twice. The proposed design prevents that, keeps the credit decision with the bank, and sends unclear cases to a person.
+                            <br><br>
+                            This is a portfolio exercise using a practice banking site and made-up data.
+                            </p>
+
+                        <a href="https://github.com/bacdillon/AutomationPlayground/tree/main/BusinessAnalysis/Loan-Application-Processing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
+                            <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
+                        </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: Expense Report Agent: Requirements and Test Pack -->
+                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-added="2026-12-30" data-category="business-analysis">
+                    <div>
+                        <div class="video-wrapper mb-6 border border-zinc-800 cursor-pointer group" onclick="openImageModal('BusinessAnalysis/Expense-Report-Reviewer-Agent/1-process-maps/expense-proposed.png', 'Expense Report Reviewer Agent: process map (BPMN)')">
+                            <img src="BusinessAnalysis/Expense-Report-Reviewer-Agent/1-process-maps/expense-proposed.png" alt="BPMN process map for Expense Report Reviewer Agent. The agent also checks the file and total. Every issue is corrected or explained, and changed reports are checked again." style="object-fit:contain;background:#fff" class="group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-xs font-semibold uppercase tracking-wider text-white">
+                                <i class="fas fa-expand-alt mr-2"></i> Click to Zoom Diagram
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Expense Report Agent: Requirements and Test Pack</h3>
+                        <div class="flex flex-wrap mb-4">
+                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/BusinessAnalysis/Expense-Report-Reviewer-Agent/2-requirements/Expense-Report-Reviewer-Agent-Requirements.pdf" target="_blank" rel="noopener noreferrer" title="Open the requirements document (PDF)">Requirements</a>
+                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/BusinessAnalysis/Expense-Report-Reviewer-Agent/3-testing/Expense-Report-Reviewer-Agent-Test-Pack.xlsx" target="_blank" rel="noopener noreferrer" title="Open the test workbook (Excel)">Test Pack</a>
+                        </div>
+                        <div class="text-white text-base leading-relaxed space-y-4">
+                            <p><b>Overview:</b>
+                            A business analysis pack for an AI agent that checks expense reports in Microsoft Teams. It includes 4 business rules, 5 user stories, 15 requirements and 19 test cases.
+                            <br><br>
+                            The review found that "duplicate" was never defined, the source of the accounting codes was unclear, and AI answers might vary between runs. The proposed design lets employees explain genuine items and leaves every decision with people.
+                            <br><br>
+                            This is a portfolio exercise using made-up data.
+                            </p>
+
+                        <a href="https://github.com/bacdillon/AutomationPlayground/tree/main/BusinessAnalysis/Expense-Report-Reviewer-Agent" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
+                            <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
+                        </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3: Procurement Approval: Requirements and Test Pack -->
+                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-added="2026-12-30" data-category="business-analysis">
+                    <div>
+                        <div class="video-wrapper mb-6 border border-zinc-800 cursor-pointer group" onclick="openImageModal('BusinessAnalysis/Procurement-Strategy-Approval/1-process-maps/procurement-proposed.png', 'Procurement Strategy Approval: process map (BPMN)')">
+                            <img src="BusinessAnalysis/Procurement-Strategy-Approval/1-process-maps/procurement-proposed.png" alt="BPMN process map for Procurement Strategy Approval. Adds a completeness check, a fixed document version, saved comments and reminders for reviewers." style="object-fit:contain;background:#fff" class="group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-xs font-semibold uppercase tracking-wider text-white">
+                                <i class="fas fa-expand-alt mr-2"></i> Click to Zoom Diagram
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Procurement Approval: Requirements and Test Pack</h3>
+                        <div class="flex flex-wrap mb-4">
+                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/BusinessAnalysis/Procurement-Strategy-Approval/2-requirements/Procurement-Strategy-Approval-Requirements.pdf" target="_blank" rel="noopener noreferrer" title="Open the requirements document (PDF)">Requirements</a>
+                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/BusinessAnalysis/Procurement-Strategy-Approval/3-testing/Procurement-Strategy-Approval-Test-Pack.xlsx" target="_blank" rel="noopener noreferrer" title="Open the test workbook (Excel)">Test Pack</a>
+                        </div>
+                        <div class="text-white text-base leading-relaxed space-y-4">
+                            <p><b>Overview:</b>
+                            A business analysis pack for a three-stage approval workflow: manager, finance, then board. It includes 4 business rules, 5 user stories, 15 requirements and 21 test cases.
+                            <br><br>
+                            The review found that a resubmitted strategy could be skipped, a stage might be changed by hand, and a document could change after the manager approved it. The proposed design fixes the version, protects the stage and keeps every decision.
+                            <br><br>
+                            This is a portfolio exercise using made-up data.
+                            </p>
+
+                        <a href="https://github.com/bacdillon/AutomationPlayground/tree/main/BusinessAnalysis/Procurement-Strategy-Approval" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
+                            <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
+                        </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 4: Agentic Invoice Approval: Requirements and Test Pack -->
+                <!-- hidden: Agentic Invoice Approval: Requirements and Test Pack
+                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-added="2026-12-30" data-category="business-analysis">
+                    <div>
+                        <div class="video-wrapper mb-6 border border-zinc-800 cursor-pointer group" onclick="openImageModal('BusinessAnalysis/Agentic-Invoice-Approval/1-process-maps/invoice-proposed.png', 'Agentic Invoice Approval: process map (BPMN)')">
+                            <img src="BusinessAnalysis/Agentic-Invoice-Approval/1-process-maps/invoice-proposed.png" alt="BPMN process map for Agentic Invoice Approval. Fixed rules run before the AI agent. Anything unreadable, over the limit or uncertain goes to a person." style="object-fit:contain;background:#fff" class="group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-xs font-semibold uppercase tracking-wider text-white">
+                                <i class="fas fa-expand-alt mr-2"></i> Click to Zoom Diagram
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Agentic Invoice Approval: Requirements and Test Pack</h3>
+                        <div class="flex flex-wrap mb-4">
+                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/BusinessAnalysis/Agentic-Invoice-Approval/2-requirements/Agentic-Invoice-Approval-Requirements.pdf" target="_blank" rel="noopener noreferrer" title="Open the requirements document (PDF)">Requirements</a>
+                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/BusinessAnalysis/Agentic-Invoice-Approval/3-testing/Agentic-Invoice-Approval-Test-Pack.xlsx" target="_blank" rel="noopener noreferrer" title="Open the test workbook (Excel)">Test Pack</a>
+                        </div>
+                        <div class="text-white text-base leading-relaxed space-y-4">
+                            <p><b>Overview:</b>
+                            A business analysis pack for a process where an AI agent clears routine invoices and a person decides the rest. It includes 5 business rules, 5 user stories, 15 requirements and 19 test cases.
+                            <br><br>
+                            The review found no fixed check described behind the AI decision. In the proposed design, fixed rules for the limit, vendor and duplicates run first, and anything uncertain goes to a person.
+                            <br><br>
+                            This is a portfolio exercise using made-up data.
+                            </p>
+
+                        <a href="https://github.com/bacdillon/AutomationPlayground/tree/main/BusinessAnalysis/Agentic-Invoice-Approval" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
+                            <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
+                        </a>
+
+                        </div>
+                    </div>
+                </div>
+                -->
+
+                <!-- CARD 5: CRM Login: Test Pack -->
+                <!-- hidden: CRM Login: Test Pack
+                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-added="2026-12-30" data-category="business-analysis">
+                    <div>
+                        <div class="video-wrapper mb-6 border border-zinc-800 cursor-pointer group" onclick="openImageModal('BusinessAnalysis/CRM-Login-Test-Pack/1-process-maps/crm-login-test-flow.png', 'CRM Login Test Pack: process map (BPMN)')">
+                            <img src="BusinessAnalysis/CRM-Login-Test-Pack/1-process-maps/crm-login-test-flow.png" alt="BPMN process map for CRM Login Test Pack. Each run records Pass, Fail or Blocked, then emails a report." style="object-fit:contain;background:#fff" class="group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-xs font-semibold uppercase tracking-wider text-white">
+                                <i class="fas fa-expand-alt mr-2"></i> Click to Zoom Diagram
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">CRM Login: Test Pack</h3>
+                        <div class="flex flex-wrap mb-4">
+                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/BusinessAnalysis/CRM-Login-Test-Pack/2-testing/CRM-Login-Test-Pack.xlsx" target="_blank" rel="noopener noreferrer" title="Open the test workbook (Excel)">Test Pack</a>
+                        </div>
+                        <div class="text-white text-base leading-relaxed space-y-4">
+                            <p><b>Overview:</b>
+                            A test pack that adds to three automated login tests for a custom, SAP CX-styled CRM. It includes 15 test cases linked to 11 rules and requirements.
+                            <br><br>
+                            It covers blank fields, wrong passwords, access after logout and what happens when the site is down. The review found that a report saying no error occurred does not mean the test passed.
+                            <br><br>
+                            This is a portfolio exercise using made-up data.
+                            </p>
+
+                        <a href="https://github.com/bacdillon/AutomationPlayground/tree/main/BusinessAnalysis/CRM-Login-Test-Pack" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
+                            <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
+                        </a>
+
+                        </div>
+                    </div>
+                </div>
+                -->
+
+                <!-- CARD 6: Customer Data Validation: Test Pack -->
+                <!-- hidden: Customer Data Validation: Test Pack
+                <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-added="2026-12-30" data-category="business-analysis">
+                    <div>
+                        <div class="video-wrapper mb-6 border border-zinc-800 cursor-pointer group" onclick="openImageModal('BusinessAnalysis/Customer-Input-Validation-Test-Pack/1-process-maps/validation-flow.png', 'Customer Input Validation Test Pack: process map (BPMN)')">
+                            <img src="BusinessAnalysis/Customer-Input-Validation-Test-Pack/1-process-maps/validation-flow.png" alt="BPMN process map for Customer Input Validation Test Pack. Only records that pass every check are entered in the form." style="object-fit:contain;background:#fff" class="group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-xs font-semibold uppercase tracking-wider text-white">
+                                <i class="fas fa-expand-alt mr-2"></i> Click to Zoom Diagram
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Customer Data Validation: Test Pack</h3>
+                        <div class="flex flex-wrap mb-4">
+                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/BusinessAnalysis/Customer-Input-Validation-Test-Pack/2-testing/Customer-Input-Validation-Test-Pack.xlsx" target="_blank" rel="noopener noreferrer" title="Open the test workbook (Excel)">Test Pack</a>
+                        </div>
+                        <div class="text-white text-base leading-relaxed space-y-4">
+                            <p><b>Overview:</b>
+                            A test pack for a robot that checks customer records before entering them in a web form. It includes 18 test cases linked to 11 rules and requirements.
+                            <br><br>
+                            It tests each rule at its limits. The review found that the email rule could accept bad addresses, and that running a file twice could create duplicate customers.
+                            <br><br>
+                            This is a portfolio exercise using made-up data.
+                            </p>
+
+                        <a href="https://github.com/bacdillon/AutomationPlayground/tree/main/BusinessAnalysis/Customer-Input-Validation-Test-Pack" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
+                            <i class="fab fa-github mr-2 text-sm"></i> View Source & Documentation <i class="fas fa-external-link-alt ml-2 text-[10px] text-zinc-400"></i>
+                        </a>
+
+                        </div>
+                    </div>
+                </div>
+                -->
+
+            </div>
+        </div>
+    </section>
 
     <!-- Lightbox Image Modal -->
     <div id="image-modal" class="modal-overlay fixed inset-0 z-[100000] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
@@ -2325,6 +2538,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
             ['power-apps', 'Power Apps'], ['api', 'API'], ['claude', 'Claude'], ['ollama', 'Ollama'], ['dataverse', 'Dataverse']
         ];
         const insightSections = [
+            ['business-analysis', 'Business Analysis'],
             ['uipath', 'UiPath'], ['power-platform', 'Power Platform'], ['copilot-studio', 'Copilot Studio'],
             ['python', 'Python'], ['machine-learning', 'Machine Learning']
         ];
@@ -2386,16 +2600,9 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
 
         document.addEventListener('DOMContentLoaded', buildInsights);
 
-        // ===== Insights lock =====
-        // SHA-256 of "username:password". Default is admin:changeme — replace it with your own.
-        // To make a new one, open the browser console on any https page and run:
-        //   crypto.subtle.digest('SHA-256', new TextEncoder().encode('myuser:mypassword'))
-        //     .then(b => console.log([...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('')))
-        // Note: this is a browser-side gate on a static site, not server-grade security.
-        const INSIGHTS_CREDENTIAL_HASH = '6baeda18c5c461cc8be4ce8007960d99e51045bbbd00fd7f26c976bd9427d8bb';
+        const INSIGHTS_CREDENTIAL_HASH = '49af5909e360b707000396976c272f3fc509128bc9af17b99eb34cafea3c303e';
         const INSIGHTS_SESSION_KEY = 'insightsUnlocked';
-        // Insights login on/off. false = Insights shown to everyone, login hidden. Set to true to require the login again.
-        const INSIGHTS_LOCK_ENABLED = false;
+        const INSIGHTS_LOCK_ENABLED = true;
 
         async function sha256Hex(text) {
             const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -3037,7 +3244,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
 
             // Update section visibility
             setTimeout(() => {
-                const sections = ['uipath', 'power-platform', 'copilot-studio', 'python', 'machine-learning'];
+                const sections = ['business-analysis', 'uipath', 'power-platform', 'copilot-studio', 'python', 'machine-learning'];
                 sections.forEach(secId => {
                     const secEl = document.getElementById(secId);
                     if (!secEl) return;
@@ -3128,6 +3335,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
             const sections = document.querySelectorAll('section, header, #recent-updates');
             const navLinks = {
                 'home': document.getElementById('nav-home'),
+                'business-analysis': document.getElementById('nav-business-analysis'),
                 'uipath': document.getElementById('nav-uipath'),
                 'power-platform': document.getElementById('nav-power-platform'),
                 'copilot-studio': document.getElementById('nav-copilot-studio'),
@@ -3296,7 +3504,7 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
         const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6;
         const isActive = btn.classList.contains('font-bold');
         if (!atBottom && !isActive) return;
-        const order = ['home', 'uipath', 'power-platform', 'copilot-studio', 'python', 'insights'];
+        const order = ['home', 'uipath', 'power-platform', 'copilot-studio', 'python', 'business-analysis', 'insights'];
         let activeId = null;
         if (atBottom) activeId = 'recent-updates';
         else order.forEach(function (id) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.3) activeId = id; });

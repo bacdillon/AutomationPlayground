@@ -1,0 +1,16 @@
+RequesterEmail,LoanAmount,LoanTerm,YearlyIncome,Age
+boundary01@example.com,10000,1,30000,30
+boundary02@example.com,10000,3,30000,30
+boundary03@example.com,10000,5,30000,30
+boundary04@example.com,10000,10,30000,30
+boundary05@example.com,10000,2,30000,30
+boundary06@example.com,10000,0,30000,30
+boundary07@example.com,10000,3,30000,17
+boundary08@example.com,10000,3,30000,18
+boundary09@example.com,89999,3,30000,30
+boundary10@example.com,90000,3,30000,30
+boundary11@example.com,90001,3,30000,30
+,10000,3,30000,30
+boundary13@example.com,ten thousand,3,30000,30
+boundary14@example.com,10000,3,-30000,30
+boundary15@example.com,200000,7,30000,16

@@ -1,0 +1,8 @@
+ID,Email,Password,Expected,Note
+LG-01,<TEST_USER_EMAIL>,<TEST_USER_PASSWORD>,Access granted,Replace with your test account
+LG-02,<TEST_USER_EMAIL>,not-the-password,Access denied,Wrong password
+LG-03,unknown.user@example.com,not-the-password,Access denied,Unknown email
+LG-04,,<TEST_USER_PASSWORD>,Email required,Blank email
+LG-05,<TEST_USER_EMAIL>,,Password required,Blank password
+LG-06,<TEST_USER_EMAIL>,<TEST_USER_PASSWORD> in the wrong case,Access denied,Change upper and lower case
+LG-07, <TEST_USER_EMAIL> ,<TEST_USER_PASSWORD>,To be decided,Space before and after the email

@@ -1,0 +1,15 @@
+Row,Expected,Reason
+1,Submitted,
+2,Rejected,Zip code
+3,Rejected,Zip code
+4,Rejected,Zip code
+5,Rejected,Zip code
+6,Submitted,
+7,Submitted,
+8,Rejected,Email
+9,Rejected,Email
+10,Rejected,Email
+11,Rejected,Name
+12,Rejected (rule gap),"Passes the rules as written, but should be rejected"
+13,Rejected (rule gap),"Passes the rules as written, but should be rejected"
+14,Rejected,"Zip code, Email, Name"

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Def_ExpCur" targetNamespace="http://bacdillon.github.io/loan">
+<bpmn:collaboration id="Collab">
+<bpmn:participant id="P_Main" name="Expense report review" processRef="ExpCur"/>
+</bpmn:collaboration>
+<bpmn:process id="ExpCur" name="Expense report review - current" isExecutable="false">
+<bpmn:laneSet id="Lanes">
+<bpmn:lane id="E" name="Employee"><bpmn:flowNodeRef>S</bpmn:flowNodeRef><bpmn:flowNodeRef>U</bpmn:flowNodeRef><bpmn:flowNodeRef>G</bpmn:flowNodeRef><bpmn:flowNodeRef>F</bpmn:flowNodeRef><bpmn:flowNodeRef>X</bpmn:flowNodeRef><bpmn:flowNodeRef>N</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="A" name="Reviewer agent (Teams)"><bpmn:flowNodeRef>R</bpmn:flowNodeRef><bpmn:flowNodeRef>D</bpmn:flowNodeRef><bpmn:flowNodeRef>C</bpmn:flowNodeRef><bpmn:flowNodeRef>Z</bpmn:flowNodeRef></bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="S" name="Report ready" ><bpmn:outgoing>Flow_S_U</bpmn:outgoing></bpmn:startEvent>
+<bpmn:userTask id="U" name="Upload Excel report in Teams" ><bpmn:incoming>Flow_S_U</bpmn:incoming><bpmn:outgoing>Flow_U_R</bpmn:outgoing></bpmn:userTask>
+<bpmn:serviceTask id="R" name="Read report" ><bpmn:incoming>Flow_U_R</bpmn:incoming><bpmn:outgoing>Flow_R_D</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:serviceTask id="D" name="Check for duplicates" ><bpmn:incoming>Flow_R_D</bpmn:incoming><bpmn:outgoing>Flow_D_C</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:serviceTask id="C" name="Check accounting codes" ><bpmn:incoming>Flow_D_C</bpmn:incoming><bpmn:outgoing>Flow_C_Z</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:sendTask id="Z" name="Send review summary" ><bpmn:incoming>Flow_C_Z</bpmn:incoming><bpmn:outgoing>Flow_Z_G</bpmn:outgoing></bpmn:sendTask>
+<bpmn:exclusiveGateway id="G" name="Issues listed?" ><bpmn:incoming>Flow_Z_G</bpmn:incoming><bpmn:outgoing>Flow_G_F</bpmn:outgoing><bpmn:outgoing>Flow_G_X</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:userTask id="F" name="Correct report" ><bpmn:incoming>Flow_G_F</bpmn:incoming><bpmn:outgoing>Flow_F_X</bpmn:outgoing></bpmn:userTask>
+<bpmn:manualTask id="X" name="Submit to manager" ><bpmn:incoming>Flow_F_X</bpmn:incoming><bpmn:incoming>Flow_G_X</bpmn:incoming><bpmn:outgoing>Flow_X_N</bpmn:outgoing></bpmn:manualTask>
+<bpmn:endEvent id="N" name="Report submitted" ><bpmn:incoming>Flow_X_N</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="Flow_S_U" name="" sourceRef="S" targetRef="U"/>
+<bpmn:sequenceFlow id="Flow_U_R" name="" sourceRef="U" targetRef="R"/>
+<bpmn:sequenceFlow id="Flow_R_D" name="" sourceRef="R" targetRef="D"/>
+<bpmn:sequenceFlow id="Flow_D_C" name="" sourceRef="D" targetRef="C"/>
+<bpmn:sequenceFlow id="Flow_C_Z" name="" sourceRef="C" targetRef="Z"/>
+<bpmn:sequenceFlow id="Flow_Z_G" name="" sourceRef="Z" targetRef="G"/>
+<bpmn:sequenceFlow id="Flow_G_F" name="Yes" sourceRef="G" targetRef="F"/>
+<bpmn:sequenceFlow id="Flow_F_X" name="" sourceRef="F" targetRef="X"/>
+<bpmn:sequenceFlow id="Flow_X_N" name="" sourceRef="X" targetRef="N"/>
+<bpmn:sequenceFlow id="Flow_G_X" name="No" sourceRef="G" targetRef="X"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="Dia"><bpmndi:BPMNPlane id="Plane" bpmnElement="Collab">
+<bpmndi:BPMNShape id="P_Main_di" bpmnElement="P_Main" isHorizontal="true"><dc:Bounds x="100" y="80" width="1420" height="330"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="E_di" bpmnElement="E" isHorizontal="true"><dc:Bounds x="130" y="80" width="1390" height="165"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="A_di" bpmnElement="A" isHorizontal="true"><dc:Bounds x="130" y="245" width="1390" height="165"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S_di" bpmnElement="S"><dc:Bounds x="197" y="139" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="160" y="180" width="110" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="U_di" bpmnElement="U"><dc:Bounds x="325" y="117" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="R_di" bpmnElement="R"><dc:Bounds x="325" y="282" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="D_di" bpmnElement="D"><dc:Bounds x="490" y="282" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="C_di" bpmnElement="C"><dc:Bounds x="655" y="282" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Z_di" bpmnElement="Z"><dc:Bounds x="820" y="282" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="G_di" bpmnElement="G" isMarkerVisible="true"><dc:Bounds x="850" y="132" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="768" y="122" width="78" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="F_di" bpmnElement="F"><dc:Bounds x="985" y="117" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="X_di" bpmnElement="X"><dc:Bounds x="1150" y="117" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N_di" bpmnElement="N"><dc:Bounds x="1352" y="139" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1315" y="180" width="110" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="Flow_S_U_di" bpmnElement="Flow_S_U"><di:waypoint x="233" y="157"/><di:waypoint x="325" y="157"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_U_R_di" bpmnElement="Flow_U_R"><di:waypoint x="380" y="197"/><di:waypoint x="380" y="282"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_R_D_di" bpmnElement="Flow_R_D"><di:waypoint x="435" y="322"/><di:waypoint x="490" y="322"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_D_C_di" bpmnElement="Flow_D_C"><di:waypoint x="600" y="322"/><di:waypoint x="655" y="322"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_C_Z_di" bpmnElement="Flow_C_Z"><di:waypoint x="765" y="322"/><di:waypoint x="820" y="322"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_Z_G_di" bpmnElement="Flow_Z_G"><di:waypoint x="875" y="282"/><di:waypoint x="875" y="182"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_G_F_di" bpmnElement="Flow_G_F"><di:waypoint x="900" y="157"/><di:waypoint x="985" y="157"/><bpmndi:BPMNLabel><dc:Bounds x="906" y="139" width="30" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_F_X_di" bpmnElement="Flow_F_X"><di:waypoint x="1095" y="157"/><di:waypoint x="1150" y="157"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_X_N_di" bpmnElement="Flow_X_N"><di:waypoint x="1260" y="157"/><di:waypoint x="1352" y="157"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_G_X_di" bpmnElement="Flow_G_X"><di:waypoint x="875" y="132"/><di:waypoint x="875" y="89"/><di:waypoint x="1205" y="89"/><di:waypoint x="1205" y="117"/><bpmndi:BPMNLabel><dc:Bounds x="881" y="110" width="30" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>

@@ -1,0 +1,4 @@
+RequesterEmail,LoanAmount,LoanTerm,Age
+applicant01@example.com,10000,3,34
+applicant02@example.com,25000,5,41
+applicant03@example.com,5000,1,22
