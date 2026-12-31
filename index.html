@@ -391,6 +391,9 @@ ul li::before {
         .showcase-card .card-desc p > b:first-child { display: none; }
         .showcase-card.expanded .card-desc { max-height: none; -webkit-mask-image: none; mask-image: none; }
 
+        .showcase-card .bpmn-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: #ffffff; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; transition: background .15s, color .15s; }
+        .showcase-card .bpmn-btn:hover { background: var(--accent); color: #ffffff; }
+        .showcase-card .bpmn-btn:focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 2px; }
         .card-footer { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
         .showcase-card a.card-link { display: inline-flex; align-items: center; gap: 10px; }
         .showcase-card .card-gh { font-size: 1.5rem; color: var(--ink); transition: color 0.25s ease; }
@@ -2144,82 +2147,6 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
 
 
 
-    <!-- Insights Section: projects per technology -->
-    <section id="insights" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900">
-        <div class="max-w-6xl mx-auto">
-            <div class="section-header py-4 mb-8">
-                <div>
-                    <h2 class="text-3xl font-bold text-white">Insights</h2>
-                    <div class="w-20 h-1 bg-white rounded mt-2"></div>
-                    <p class="text-zinc-400 text-sm mt-4">Projects per technology and per portfolio section. Counts update automatically from the project cards. Select a bar to filter the showcase.</p>
-                </div>
-            </div>
-
-            <div id="insights-lock" hidden class="glass-card rounded-2xl p-8 max-w-md mx-auto text-center">
-                <div class="ins-lock-icon"><i class="fas fa-lock"></i></div>
-                <h3 class="text-lg font-bold text-white mb-1">Insights are locked</h3>
-                <p class="text-sm text-zinc-400 mb-6">Sign in to view the project insights.</p>
-                <form id="insights-login" class="space-y-3 text-left" autocomplete="on">
-                    <label class="ins-field">
-                        <span>Username</span>
-                        <input id="ins-user" name="username" type="text" autocomplete="username" required>
-                    </label>
-                    <label class="ins-field">
-                        <span>Password</span>
-                        <input id="ins-pass" name="password" type="password" autocomplete="current-password" required>
-                    </label>
-                    <p id="ins-login-error" class="ins-error" role="alert" hidden>Incorrect username or password.</p>
-                    <button type="submit" class="ins-login-btn">Unlock Insights</button>
-                </form>
-            </div>
-
-            <div id="insights-content">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                <div class="glass-card rounded-2xl p-6">
-                    <h3 class="text-lg font-bold text-white mb-1">Projects by technology</h3>
-                    <p id="ins-total" class="text-xs text-zinc-500 mb-5"></p>
-                    <div id="ins-tech-chart" class="space-y-2.5"></div>
-                </div>
-                <div class="glass-card rounded-2xl p-6">
-                    <h3 class="text-lg font-bold text-white mb-1">Projects by portfolio section</h3>
-                    <p class="text-xs text-zinc-500 mb-5">Each project counted once</p>
-                    <div id="ins-section-chart" class="space-y-2.5"></div>
-                </div>
-            </div>
-
-            <div class="text-center mt-6">
-                <button type="button" id="insights-logout" class="card-more" hidden><i class="fas fa-lock mr-1"></i> Lock Insights</button>
-            </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- Recently updated projects: filled automatically from the GitHub commit history (hidden if GitHub cannot be reached) -->
-    <div id="recent-updates" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900" hidden>
-        <div class="max-w-6xl mx-auto">
-            <div class="section-header py-4 mb-8">
-                <h2 class="text-3xl font-bold text-white">Updated</h2>
-                <div class="w-20 h-1 bg-white rounded mt-2"></div>
-                <p class="text-zinc-400 text-sm mt-4">The latest project changes, jump to its card.</p>
-            </div>
-            <div class="ru-list" id="ru-list"></div>
-        </div>
-    </div>
-
-    <!-- New projects: lists cards that have data-added="YYYY-MM-DD" within the last NEW_DAYS days (hidden when none) -->
-    <div id="new-projects" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900" hidden>
-        <div class="max-w-6xl mx-auto">
-            <div class="section-header py-4 mb-8">
-                <h2 class="text-3xl font-bold text-white">New</h2>
-                <div class="w-20 h-1 bg-white rounded mt-2"></div>
-                <p class="text-zinc-400 text-sm mt-4">Recently added projects, jump to its card.</p>
-            </div>
-            <div class="ru-list" id="new-list"></div>
-        </div>
-    </div>
-
     <!-- Business Analysis Section -->
     <section id="business-analysis" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900">
         <div class="max-w-6xl mx-auto">
@@ -2240,25 +2167,17 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
                 <!-- CARD 0: COE Co-Pilot: Requirements and Test Pack -->
                 <div class="showcase-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-added="2026-12-31" data-category="business-analysis">
                     <div>
-                        <div class="video-wrapper mb-6 border border-zinc-800 cursor-pointer group" onclick="openImageModal('Business Analysis/COE-Co-Pilot/1-process-maps/coe-proposed.png', 'COE Co-Pilot: proposed journey (BPMN)')">
-                            <img src="Business Analysis/COE-Co-Pilot/1-process-maps/coe-proposed.png" alt="" style="object-fit:contain;background:#fff" class="group-hover:scale-105 transition duration-300">
-                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-xs font-semibold uppercase tracking-wider text-white">
-                                <i class="fas fa-expand-alt mr-2"></i> Click to Zoom Diagram
-                            </div>
+                        <div class="video-wrapper mb-6">
+                            <iframe src="https://player.vimeo.com/video/1258914203?h=7d89cf8631&amp;title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="COE Co-Pilot"></iframe>
                         </div>
                         <h3 class="text-2xl font-bold mb-3 text-white">COE Co-Pilot: Requirements and Test Pack</h3>
-                        <div class="flex flex-wrap mb-4">
-                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/Business Analysis/COE-Co-Pilot/2-requirements/COE-Co-Pilot-Requirements.pdf" target="_blank" rel="noopener noreferrer" title="Open the requirements document (PDF)">Requirements</a>
-                            <a class="tech-badge doc-pill" data-doc="1" href="https://github.com/bacdillon/AutomationPlayground/blob/main/Business Analysis/COE-Co-Pilot/3-testing/COE-Co-Pilot-Test-Pack.xlsx" target="_blank" rel="noopener noreferrer" title="Open the test workbook (Excel)">Test Pack</a>
-                            <a class="tech-badge doc-pill" data-doc="1" href="https://bacdillon.github.io/AutomationPlayground/Business%20Analysis/COE-Co-Pilot/4-prototype/index.html" target="_blank" rel="noopener noreferrer" title="Open the web app">Web App</a>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <button type="button" onclick="openImageModal('https://raw.githubusercontent.com/bacdillon/AutomationPlayground/main/Business%20Analysis/COE-Co-Pilot/1-process-maps/coe-proposed.png', 'COE Co-Pilot: proposed journey (BPMN)')" class="bpmn-btn no-shadow-btn"><i class="fas fa-project-diagram mr-2 text-sm"></i> Proposed process (BPMN)</button>
+                            <button type="button" onclick="openImageModal('https://raw.githubusercontent.com/bacdillon/AutomationPlayground/main/Business%20Analysis/COE-Co-Pilot/1-process-maps/coe-current.png', 'COE Co-Pilot: current journey (BPMN)')" class="bpmn-btn no-shadow-btn"><i class="fas fa-project-diagram mr-2 text-sm"></i> Current process (BPMN)</button>
                         </div>
                         <div class="text-white text-base leading-relaxed space-y-4">
                             <p><b>Overview:</b>
                             A business analysis pack for a web app that helps Singapore car owners decide whether to renew their COE or sell and replace the car. It maps the current and proposed journey, then defines 7 business rules, 6 user stories and 18 requirements, linked to 27 test cases.
-                            <br><br>
-                            I ran the app in a browser and checked its figures against the project README. Twenty-one tests passed, four could not run because the feature is not built, and two are not run yet. One defect, saved inputs not restored after a reload, was found, fixed and retested.
-                            <br><br>
-                            This is a portfolio exercise based on a student capstone project, using sample loan rates and insurance prices.
                             </p>
 
                         <a href="https://github.com/bacdillon/AutomationPlayground/tree/main/Business Analysis/COE-Co-Pilot" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg border border-zinc-700 transition-all no-shadow-btn">
@@ -2468,6 +2387,83 @@ The Hair for Hope Virtual Assistant is a conversational AI agent that answers qu
             </div>
         </div>
     </section>
+
+
+    <!-- Insights Section: projects per technology -->
+    <section id="insights" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-header py-4 mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-white">Insights</h2>
+                    <div class="w-20 h-1 bg-white rounded mt-2"></div>
+                    <p class="text-zinc-400 text-sm mt-4">Projects per technology and per portfolio section. Counts update automatically from the project cards. Select a bar to filter the showcase.</p>
+                </div>
+            </div>
+
+            <div id="insights-lock" hidden class="glass-card rounded-2xl p-8 max-w-md mx-auto text-center">
+                <div class="ins-lock-icon"><i class="fas fa-lock"></i></div>
+                <h3 class="text-lg font-bold text-white mb-1">Insights are locked</h3>
+                <p class="text-sm text-zinc-400 mb-6">Sign in to view the project insights.</p>
+                <form id="insights-login" class="space-y-3 text-left" autocomplete="on">
+                    <label class="ins-field">
+                        <span>Username</span>
+                        <input id="ins-user" name="username" type="text" autocomplete="username" required>
+                    </label>
+                    <label class="ins-field">
+                        <span>Password</span>
+                        <input id="ins-pass" name="password" type="password" autocomplete="current-password" required>
+                    </label>
+                    <p id="ins-login-error" class="ins-error" role="alert" hidden>Incorrect username or password.</p>
+                    <button type="submit" class="ins-login-btn">Unlock Insights</button>
+                </form>
+            </div>
+
+            <div id="insights-content">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-1">Projects by technology</h3>
+                    <p id="ins-total" class="text-xs text-zinc-500 mb-5"></p>
+                    <div id="ins-tech-chart" class="space-y-2.5"></div>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-1">Projects by portfolio section</h3>
+                    <p class="text-xs text-zinc-500 mb-5">Each project counted once</p>
+                    <div id="ins-section-chart" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <div class="text-center mt-6">
+                <button type="button" id="insights-logout" class="card-more" hidden><i class="fas fa-lock mr-1"></i> Lock Insights</button>
+            </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Recently updated projects: filled automatically from the GitHub commit history (hidden if GitHub cannot be reached) -->
+    <div id="recent-updates" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900" hidden>
+        <div class="max-w-6xl mx-auto">
+            <div class="section-header py-4 mb-8">
+                <h2 class="text-3xl font-bold text-white">Updated</h2>
+                <div class="w-20 h-1 bg-white rounded mt-2"></div>
+                <p class="text-zinc-400 text-sm mt-4">The latest project changes, jump to its card.</p>
+            </div>
+            <div class="ru-list" id="ru-list"></div>
+        </div>
+    </div>
+
+    <!-- New projects: lists cards that have data-added="YYYY-MM-DD" within the last NEW_DAYS days (hidden when none) -->
+    <div id="new-projects" class="scroll-mt-24 py-12 px-6 bg-black border-t border-zinc-900" hidden>
+        <div class="max-w-6xl mx-auto">
+            <div class="section-header py-4 mb-8">
+                <h2 class="text-3xl font-bold text-white">New</h2>
+                <div class="w-20 h-1 bg-white rounded mt-2"></div>
+                <p class="text-zinc-400 text-sm mt-4">Recently added projects, jump to its card.</p>
+            </div>
+            <div class="ru-list" id="new-list"></div>
+        </div>
+    </div>
 
     <!-- Lightbox Image Modal -->
     <div id="image-modal" class="modal-overlay fixed inset-0 z-[100000] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
