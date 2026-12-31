@@ -4,11 +4,11 @@ Should you renew your COE, or sell the car and replace it?
 
 | Item | Where |
 | --- | --- |
-| Web app | `index.html` |
-| Video, 3:11 | `COE_CoPilot_Video.mp4` |
-| Project report | [COE Co-Pilot project report](https://claude.ai/artifact/NGA2eG3bWbbVKKAoc4kVh5) (private until shared) |
+| Web app | [index.html](index.html) |
+| Video, 3:11 | Hosted on Vimeo (link on the portfolio card) |
+| Requirements and tests | [2-requirements](../2-requirements) and [3-testing](../3-testing) |
 
-**To run it:** open `index.html` in a browser and choose **Real COE rules**. Nothing needs installing. When it is opened as a file, use **Copy quote text**; **Download quote** appears only in the [online version](https://claude.ai/artifact/3StB2bTpo5jibd4MfBmD4Z), which is also private until shared.
+**To run it:** open `index.html` in a browser and choose **Real COE rules**. Nothing needs installing. When it is opened as a file, use **Copy quote text**. **Download quote** appears only when the page runs inside Claude.
 
 The sections below follow the video in the same order, with the same figures.
 

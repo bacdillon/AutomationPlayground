@@ -1,0 +1,5 @@
+id,owner,number_set,category,renewal_years,months_left,trade_in,cash,loan_years,loan_package,insurance_plan
+TD-01,Wei Jie,Real COE rules,A,5,9,18500,12000,7 (capped at 5),Advantage,Value
+TD-02,Serene,Real COE rules,A,10,9,18500,55000,3,Premium,Prestige
+TD-03,Category check,Real COE rules,A and B,5 and 10,9,18500,20000,5,Essential,Value
+TD-04,Demo figures,Demo numbers,A,10,9,18500,20000,5,Essential,Value

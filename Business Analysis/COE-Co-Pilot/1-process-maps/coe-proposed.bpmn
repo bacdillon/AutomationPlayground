@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Def_COE_Proposed" targetNamespace="http://bacdillon.github.io/coe">
+<bpmn:collaboration id="Collab">
+<bpmn:participant id="P_Main" name="COE renewal journey" processRef="COE_Proposed"/>
+</bpmn:collaboration>
+<bpmn:process id="COE_Proposed" name="COE renewal journey - proposed" isExecutable="false">
+<bpmn:laneSet id="Lanes">
+<bpmn:lane id="LA" name="Car owner"><bpmn:flowNodeRef>S</bpmn:flowNodeRef><bpmn:flowNodeRef>O1</bpmn:flowNodeRef><bpmn:flowNodeRef>O2</bpmn:flowNodeRef><bpmn:flowNodeRef>O3</bpmn:flowNodeRef><bpmn:flowNodeRef>O4</bpmn:flowNodeRef><bpmn:flowNodeRef>G</bpmn:flowNodeRef><bpmn:flowNodeRef>O5</bpmn:flowNodeRef><bpmn:flowNodeRef>E1</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="LB" name="COE Co-Pilot"><bpmn:flowNodeRef>C1</bpmn:flowNodeRef><bpmn:flowNodeRef>C2</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="LC" name="Motorist advisor (WhatsApp)"><bpmn:flowNodeRef>A1</bpmn:flowNodeRef></bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="S" name="COE nears expiry"><bpmn:outgoing>Flow_1</bpmn:outgoing></bpmn:startEvent>
+<bpmn:userTask id="O1" name="Enter car details"><bpmn:incoming>Flow_1</bpmn:incoming><bpmn:outgoing>Flow_2</bpmn:outgoing></bpmn:userTask>
+<bpmn:serviceTask id="C1" name="Compare renew 5 years, renew 10 years and sell and replace"><bpmn:incoming>Flow_2</bpmn:incoming><bpmn:outgoing>Flow_3</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:userTask id="O2" name="Review the result and change assumptions"><bpmn:incoming>Flow_3</bpmn:incoming><bpmn:outgoing>Flow_4</bpmn:outgoing></bpmn:userTask>
+<bpmn:userTask id="O3" name="Choose a loan package and insurance plan"><bpmn:incoming>Flow_4</bpmn:incoming><bpmn:outgoing>Flow_5</bpmn:outgoing></bpmn:userTask>
+<bpmn:serviceTask id="C2" name="Update the figures and build one combined quote"><bpmn:incoming>Flow_5</bpmn:incoming><bpmn:outgoing>Flow_6</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:userTask id="O4" name="Review the combined quote"><bpmn:incoming>Flow_6</bpmn:incoming><bpmn:outgoing>Flow_7</bpmn:outgoing></bpmn:userTask>
+<bpmn:exclusiveGateway id="G" name="Need an advisor?"><bpmn:incoming>Flow_7</bpmn:incoming><bpmn:outgoing>Flow_8</bpmn:outgoing><bpmn:outgoing>Flow_9</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:userTask id="A1" name="Advisor reviews the comparison sent from the app (proposed)"><bpmn:incoming>Flow_9</bpmn:incoming><bpmn:outgoing>Flow_10</bpmn:outgoing></bpmn:userTask>
+<bpmn:userTask id="O5" name="Take the quote to a bank or insurer, or complete the transaction"><bpmn:incoming>Flow_8</bpmn:incoming><bpmn:incoming>Flow_10</bpmn:incoming><bpmn:outgoing>Flow_11</bpmn:outgoing></bpmn:userTask>
+<bpmn:endEvent id="E1" name="Transaction completed"><bpmn:incoming>Flow_11</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="Flow_1" sourceRef="S" targetRef="O1"/>
+<bpmn:sequenceFlow id="Flow_2" sourceRef="O1" targetRef="C1"/>
+<bpmn:sequenceFlow id="Flow_3" sourceRef="C1" targetRef="O2"/>
+<bpmn:sequenceFlow id="Flow_4" sourceRef="O2" targetRef="O3"/>
+<bpmn:sequenceFlow id="Flow_5" sourceRef="O3" targetRef="C2"/>
+<bpmn:sequenceFlow id="Flow_6" sourceRef="C2" targetRef="O4"/>
+<bpmn:sequenceFlow id="Flow_7" sourceRef="O4" targetRef="G"/>
+<bpmn:sequenceFlow id="Flow_8" name="No" sourceRef="G" targetRef="O5"/>
+<bpmn:sequenceFlow id="Flow_9" name="Yes" sourceRef="G" targetRef="A1"/>
+<bpmn:sequenceFlow id="Flow_10" sourceRef="A1" targetRef="O5"/>
+<bpmn:sequenceFlow id="Flow_11" sourceRef="O5" targetRef="E1"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="D1"><bpmndi:BPMNPlane id="Pl1" bpmnElement="Collab">
+<bpmndi:BPMNShape id="Sh_P" bpmnElement="P_Main" isHorizontal="true"><dc:Bounds x="20" y="40" width="1250" height="570"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_LA" bpmnElement="LA" isHorizontal="true"><dc:Bounds x="50" y="40" width="1220" height="190"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_LB" bpmnElement="LB" isHorizontal="true"><dc:Bounds x="50" y="230" width="1220" height="190"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_LC" bpmnElement="LC" isHorizontal="true"><dc:Bounds x="50" y="420" width="1220" height="190"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_S" bpmnElement="S"><dc:Bounds x="132" y="117" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_O1" bpmnElement="O1"><dc:Bounds x="185" y="95" width="130" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_C1" bpmnElement="C1"><dc:Bounds x="185" y="285" width="130" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_O2" bpmnElement="O2"><dc:Bounds x="355" y="95" width="130" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_O3" bpmnElement="O3"><dc:Bounds x="525" y="95" width="130" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_C2" bpmnElement="C2"><dc:Bounds x="525" y="285" width="130" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_O4" bpmnElement="O4"><dc:Bounds x="695" y="95" width="130" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_G" bpmnElement="G" isMarkerVisible="true"><dc:Bounds x="885" y="110" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_A1" bpmnElement="A1"><dc:Bounds x="995" y="475" width="130" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_O5" bpmnElement="O5"><dc:Bounds x="995" y="95" width="130" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Sh_E1" bpmnElement="E1"><dc:Bounds x="1192" y="117" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="E_Flow_1" bpmnElement="Flow_1"><di:waypoint x="168" y="135"/><di:waypoint x="185" y="135"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E_Flow_2" bpmnElement="Flow_2"><di:waypoint x="250" y="175"/><di:waypoint x="250" y="285"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E_Flow_3" bpmnElement="Flow_3"><di:waypoint x="315" y="325"/><di:waypoint x="420" y="325"/><di:waypoint x="420" y="175"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E_Flow_4" bpmnElement="Flow_4"><di:waypoint x="485" y="135"/><di:waypoint x="525" y="135"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E_Flow_5" bpmnElement="Flow_5"><di:waypoint x="590" y="175"/><di:waypoint x="590" y="285"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E_Flow_6" bpmnElement="Flow_6"><di:waypoint x="655" y="325"/><di:waypoint x="760" y="325"/><di:waypoint x="760" y="175"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E_Flow_7" bpmnElement="Flow_7"><di:waypoint x="825" y="135"/><di:waypoint x="885" y="135"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E_Flow_8" bpmnElement="Flow_8"><di:waypoint x="935" y="135"/><di:waypoint x="995" y="135"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E_Flow_9" bpmnElement="Flow_9"><di:waypoint x="910" y="160"/><di:waypoint x="910" y="515"/><di:waypoint x="995" y="515"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E_Flow_10" bpmnElement="Flow_10"><di:waypoint x="1060" y="475"/><di:waypoint x="1060" y="175"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E_Flow_11" bpmnElement="Flow_11"><di:waypoint x="1125" y="135"/><di:waypoint x="1192" y="135"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>
