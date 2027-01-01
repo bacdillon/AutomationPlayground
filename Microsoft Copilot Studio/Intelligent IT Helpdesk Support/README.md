@@ -79,13 +79,6 @@ No authentication beyond the email, handling of an unknown email or incident, or
 - Replies in the user's language make the service easier to use for a mixed workforce.
 - The same chat can answer profile questions such as the user's department.
 
-## Skills Demonstrated
-
-- Business analysis of IT service desk enquiries
-- Conversational AI agent design in Microsoft Copilot Studio
-- ServiceNow incident lookup from an agent
-- Multilingual conversation design
-
 ## Future Enhancements
 
 These are potential future enhancements, not existing functionality.
