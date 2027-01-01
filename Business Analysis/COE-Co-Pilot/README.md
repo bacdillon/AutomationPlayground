@@ -2,7 +2,7 @@
 
 A web app that helps Singapore car owners decide whether to renew their COE or sell the car and replace it.
 
-> **Portfolio exercise.** This pack is based on a student capstone project for Motorist Pte Ltd and uses sample loan rates and insurance prices. Motorist has not approved it. Automated checks have been run on the prototype. Usability and compliance tests have not.
+> **Portfolio exercise.** This pack is based on a capstone project for Company XYZ and uses sample loan rates and insurance prices. Motorist has not approved it. Automated checks have been run on the prototype. Usability and compliance tests have not.
 
 ## Overview
 
